@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="ศึกนิทานป่วน ก๊วนดิสนีย์ — เกมปาร์ตี้เล่านิทานต่อกัน วางกับดักคำพูดและท่าทาง">
+<meta name="theme-color" content="#1a0b3d">
+<title>ศึกนิทานป่วน ก๊วนดิสนีย์ — DISNEY STORY CHAOS</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#f6cf74;--g2:#c9923a;--pk:#ff86c0;--pa:#fff7e6;--pi:#3b2450;--ink:#fff6e6}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Sarabun',system-ui,sans-serif;color:var(--ink);background:#150834;overflow:hidden;font-size:16px;line-height:1.5}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 15% 0%,#5a2aa8 0,transparent 55%),radial-gradient(ellipse at 95% 100%,#b33b8e 0,transparent 50%),radial-gradient(ellipse at 50% 50%,#24104f,#0f0526)}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(2px 2px at 8% 18%,#fff9,transparent),radial-gradient(1.5px 1.5px at 28% 72%,#fff8,transparent),radial-gradient(2px 2px at 48% 32%,#ffe9a8,transparent),radial-gradient(1.5px 1.5px at 68% 12%,#fff9,transparent),radial-gradient(2px 2px at 88% 52%,#ffd1ec,transparent),radial-gradient(2px 2px at 78% 82%,#fff9,transparent);animation:tw 5s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.5}to{opacity:1}}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+h1,h2,h3,.btn,.chip,.gbtn{font-family:'Mitr',sans-serif}
+h2{font-size:22px;font-weight:600}h3{font-size:17px;margin:4px 0}
+.scr{flex:1;overflow-y:auto;padding:16px 14px 28px;display:flex;flex-direction:column;align-items:center}
+.wrap{width:100%;max-width:820px;display:flex;flex-direction:column;gap:14px}
+.ct{text-align:center;justify-content:center}
+.small{font-size:13.5px;opacity:.92}
+.gold{color:var(--g);text-shadow:0 2px 0 #7a4a10,0 0 18px #f6cf7466}
+.panel{background:linear-gradient(160deg,#2c1466f0,#1b0b42f0);border:2px solid var(--g2);border-radius:18px;padding:14px;box-shadow:0 8px 30px #0007,inset 0 0 0 1px #ffffff10}
+.btn{font-size:16px;border:none;border-radius:999px;padding:11px 20px;cursor:pointer;background:linear-gradient(180deg,#ffe49b,#e7a83e);color:#3a1d05;font-weight:600;box-shadow:0 3px 0 #8a5a14,0 6px 14px #0006;touch-action:manipulation;white-space:nowrap}
+.btn:active{transform:translateY(2px)}
+.btn.alt{background:linear-gradient(180deg,#a47bff,#6a35d8);color:#fff;box-shadow:0 3px 0 #3d1b8a}
+.btn.pink{background:linear-gradient(180deg,#ffa6d3,#e2468f);color:#fff;box-shadow:0 3px 0 #8a1f52}
+.btn.ghost{background:#ffffff14;color:var(--ink);box-shadow:none;border:1px solid #ffffff3a}
+.btn.sm{padding:6px 12px;font-size:14px}.btn.big{font-size:19px;padding:14px 24px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost.on{background:linear-gradient(180deg,#ffe49b,#e7a83e);color:#3a1d05}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,textarea{font:inherit;color:var(--pi);background:var(--pa);border:2px solid var(--g2);border-radius:12px;padding:9px 12px;width:100%}
+textarea{resize:none}textarea:disabled{opacity:.65}
+input[type=range]{padding:0;accent-color:#e2468f}
+label.lb{font-size:14px;display:block;margin:8px 0 4px}
+/* ---- art ---- */
+.art{position:relative;overflow:hidden}
+.art svg{display:block;width:100%;height:100%}
+.twk{animation:twk 2.4s ease-in-out infinite}
+@keyframes twk{50%{opacity:.15}}
+.lan{animation:lan 3s ease-in-out infinite}
+@keyframes lan{50%{transform:translateY(-3px)}}
+.hero{position:relative;width:100%;max-width:600px;margin:0 auto;height:210px;border-radius:24px;overflow:hidden;border:3px solid var(--g2);box-shadow:0 10px 40px #0009,0 0 30px #ff86c055}
+.hero>.art{position:absolute;inset:0}
+.hero .spk{position:absolute;font-size:20px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 6px #fff)}
+.hero .cast{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:26px;letter-spacing:4px;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 2px 3px #0008)}
+.hero .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,transparent 30%,#150834aa)}
+.logo{text-align:center}
+.logo h1{font-size:clamp(32px,9vw,54px);line-height:1.15;font-weight:600;background:linear-gradient(180deg,#fff3c4,#f6cf74 50%,#d08a2c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5b2d0a)}
+.logo .l2{background:linear-gradient(180deg,#ffd6ee,#ff86c0 60%,#c2307e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .en{letter-spacing:6px;font-family:Mitr;opacity:.85}
+.logo .tag{margin-top:8px;font-style:italic;color:#ffe7b0}
+.menu{display:flex;flex-direction:column;gap:10px;max-width:380px;width:100%;margin:4px auto}
+@keyframes float{50%{transform:translateY(-6px)}}
+.optgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.opt{cursor:pointer;text-align:center;padding:0;overflow:hidden;transition:transform .15s}
+.opt:hover{transform:translateY(-3px)}
+.opt .art{height:110px}
+.opt .ob{padding:10px 14px 14px}
+.opt .oi{font-size:40px;margin-top:-34px;position:relative}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg .btn{flex:1;min-width:48px}
+/* ---- cards ---- */
+.tcard{position:relative;width:126px;min-height:172px;border-radius:14px;padding:8px 7px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;text-align:center;color:#fff;border:3px solid var(--g);box-shadow:0 6px 14px #0008;background:radial-gradient(circle at 16% 12%,#fff8 0 1.5px,transparent 2.5px),radial-gradient(circle at 86% 28%,#fff6 0 1px,transparent 2px),radial-gradient(circle at 72% 88%,#fff6 0 1.5px,transparent 2.5px),radial-gradient(circle at 24% 70%,#fff4 0 1px,transparent 2px),var(--cbg);flex:0 0 auto;cursor:pointer;user-select:none}
+.tcard::before{content:'';position:absolute;inset:4px;border:1px dashed #ffffff70;border-radius:9px;pointer-events:none}
+.tcard .tp{font-size:10.5px;background:#0006;border-radius:99px;padding:1px 8px;font-family:Mitr;position:relative;z-index:1}
+.tcard .ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:radial-gradient(circle at 35% 30%,#fff,#ffeefa 60%,#f6cf74);box-shadow:0 0 0 3px #f6cf74,0 4px 10px #0006}
+.tcard .lb2{font-family:Mitr;font-size:15px;line-height:1.25;text-shadow:0 1px 2px #0008;word-break:break-word}
+.tcard .sub{font-size:11.5px}
+.tcard.sm{width:96px;min-height:122px;padding:6px 5px}.tcard.sm .ic{width:38px;height:38px;font-size:20px}.tcard.sm .lb2{font-size:13px}.tcard.sm .sub{display:none}
+.tcard.wide{width:min(260px,84vw);min-height:200px}
+.tcard .cart{width:100%;height:92px;border-radius:10px;border:2px solid #ffffffaa;box-shadow:0 3px 8px #0006}
+.tcard .claim{position:relative;z-index:2;border:none;border-radius:99px;background:#fff;color:#a01c5c;font-family:Mitr;font-weight:600;padding:3px 14px;font-size:13px;cursor:pointer;box-shadow:0 2px 0 #0004}
+.tcard .claim:disabled{opacity:.45}
+.tcard.back{--cbg:repeating-linear-gradient(45deg,#3a1a7a 0 8px,#2a1160 8px 16px)}
+.ty-W{--cbg:linear-gradient(160deg,#ff8fc6,#c2307e)}.ty-P{--cbg:linear-gradient(160deg,#a77bff,#5a25c4)}.ty-G{--cbg:linear-gradient(160deg,#3ed5c0,#127a8a)}.ty-A{--cbg:linear-gradient(160deg,#ffb35c,#d4571c)}.ty-S{--cbg:linear-gradient(160deg,#ffd76e,#b5402f)}.ty-T{--cbg:linear-gradient(160deg,#6a92ff,#23308f)}
+.flip{animation:flipin .7s both}
+@keyframes flipin{from{transform:rotateY(90deg) scale(.8);opacity:0}}
+.cards3,.egrid{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hidden .tcard .lb2,.hidden .tcard .ic,.hidden .tcard .sub{filter:blur(9px)}
+/* ---- avatars ---- */
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:radial-gradient(circle at 35% 30%,#fff,#d9c8ff);border:2px solid var(--g);box-shadow:0 2px 6px #0006;flex:0 0 auto}
+.av.hero{background:radial-gradient(circle at 35% 30%,#e8eeff,#6d8cff)}
+.av.villain{background:radial-gradient(circle at 35% 30%,#ffe0f2,#b0307a)}
+.av.magic{background:radial-gradient(circle at 35% 30%,#dcfff7,#2bb59e)}
+.av.mid{width:54px;height:54px;font-size:30px;margin:0 auto 4px;border-width:3px}
+.av.big{width:90px;height:90px;font-size:50px;border-width:4px;box-shadow:0 0 0 4px #ffffff30,0 0 30px #f6cf74}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.ccard{border-radius:14px;padding:8px 4px;text-align:center;border:2px solid #ffffff22;cursor:pointer;background:#ffffff0d}
+.ccard .cn{font-family:Mitr;font-size:13px}.ccard .tk{font-size:11px;color:var(--g)}
+.ccard.sel{border-color:var(--g);box-shadow:0 0 18px #f6cf74;background:#f6cf7422}.ccard.taken{opacity:.35}
+/* ---- game layout ---- */
+.game{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:6px 6px max(8px,env(safe-area-inset-bottom));overflow-y:auto}
+.g-top{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.thm{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#2f49b8,#4b2aa0);border:2px solid var(--g2);border-radius:14px;padding:4px 10px 4px 4px;color:#fff;cursor:pointer;flex:1;min-width:0;text-align:left;font:inherit}
+.thart{width:58px;height:40px;border-radius:10px;flex:0 0 auto;border:1px solid #fff8}
+.thm .tt{display:flex;flex-direction:column;min-width:0}
+.thm b{font-family:Mitr;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thm small{font-size:11.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.code{font-family:Mitr;background:#000a;border:1px solid var(--g);border-radius:10px;padding:4px 8px;font-size:13px;cursor:pointer;white-space:nowrap}
+.ibtn{background:#ffffff18;border:1px solid #ffffff33;border-radius:12px;font-size:17px;width:38px;height:38px;cursor:pointer;color:#fff;flex:0 0 auto}
+.g-pl{display:flex;gap:6px;overflow-x:auto;align-items:center;scrollbar-width:none;flex:0 0 auto;padding:2px 0}
+.pchip{flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:2px 9px 2px 2px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff2a;font-size:13px;white-space:nowrap}
+.pchip.cur{background:linear-gradient(90deg,#ffe49b,#e7a83e);color:#3a1d05;font-weight:700;animation:pulse 1.6s infinite}
+.pchip.nx{border-color:var(--pk)}.pchip.off{opacity:.45}
+@keyframes pulse{50%{box-shadow:0 0 14px #f6cf74}}
+.cnt{background:var(--pk);color:#fff;border-radius:99px;padding:0 7px;font-weight:700;font-size:12px}
+.g-sw{position:relative;flex:1 1 0;min-height:clamp(220px,38vh,560px)}
+.g-story{position:absolute;inset:0;overflow-y:auto;background:radial-gradient(circle at 50% 0,#fffdf6 0,#fbf0d9 55%,#f1dcb2 100%);color:var(--pi);border-radius:18px;border:3px solid var(--g2);box-shadow:inset 0 0 30px #c9923a55,0 6px 20px #0007;padding:10px 10px 46px}
+.st-full{position:absolute;right:10px;bottom:10px;z-index:3}
+.st-head{position:relative;height:78px;border-radius:12px;overflow:hidden;margin-bottom:10px;border:2px solid var(--g2)}
+.st-head .art{position:absolute;inset:0}
+.st-title{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 5px;background:linear-gradient(180deg,transparent,#1b0b42dd);color:#fff;display:flex;flex-direction:column}
+.st-title small{font-size:11.5px;color:#ffe7b0;font-style:italic}.st-title b{font-family:Mitr;font-size:15px}
+.ent{display:flex;gap:7px;margin-bottom:9px;align-items:flex-start}
+.ent .bub{position:relative;background:#fff;border-radius:4px 14px 14px 14px;padding:6px 10px;box-shadow:0 2px 6px #6a3a1022;flex:1;min-width:0;border:1px solid #f0dfc0}
+.ent.mine .bub{background:#fff0fa;border-color:#ffc6e2}.ent.latest .bub{outline:2px solid var(--pk);box-shadow:0 0 12px #ff86c088}
+.ent.sys{justify-content:center}.ent.sys .bub{background:linear-gradient(90deg,#efe2ff,#ffe6f3);border-radius:12px;text-align:center;font-size:13px;flex:0 1 auto;color:#4a2a78;border:none}
+.ent.typing .bub{font-style:italic;color:#8a6aa8;background:#ffffffaa}
+.dots3 i{display:inline-block;width:5px;height:5px;margin-left:3px;border-radius:50%;background:#a47bff;animation:dt 1s infinite}
+.dots3 i:nth-child(2){animation-delay:.2s}.dots3 i:nth-child(3){animation-delay:.4s}
+@keyframes dt{50%{transform:translateY(-4px);opacity:.4}}
+.who{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}
+.gtag{font-size:11.5px;background:#f2e4ff;color:#5a2aa8;border-radius:99px;padding:0 7px}
+.tx{word-break:break-word}
+mark{background:#ffe07a;color:#5b1a00;border-radius:4px;padding:0 2px;font-weight:700}
+.g-side{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.g-hand{background:linear-gradient(160deg,#00000055,#2a106055);border:1px solid #ffffff22;border-radius:14px;padding:6px}
+.hhead{display:flex;gap:6px;align-items:center;font-size:13.5px}.hhead b{flex:1;min-width:0}
+.hand{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 4px}
+.comp{background:linear-gradient(160deg,#2c1466f5,#1b0b42f5);border:2px solid var(--g2);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:6px;transition:box-shadow .3s}
+.comp.my{border-color:var(--g);box-shadow:0 0 0 2px #f6cf7455,0 0 24px #f6cf7466}
+.turn{font-family:Mitr;font-size:15px}.turn.me{color:var(--g)}
+.rule{font-size:13px;background:#ffffff14;border-radius:8px;padding:3px 8px;margin-top:3px}.rule.red{background:#7a1630aa}
+.crow{display:flex;gap:6px}.crow textarea{height:64px;flex:1}
+.ccol{display:flex;flex-direction:column;gap:5px}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.tools .grow{flex:1;min-width:90px}
+.chip{flex:0 0 auto;border-radius:99px;padding:5px 12px;background:#ffffff14;border:1px solid #ffffff33;font-size:13px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.chip.on{background:var(--g);color:#3a1d05}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}
+.gbtn{border-radius:14px;padding:8px 4px;background:#ffffff12;border:2px solid #ffffff26;color:var(--ink);cursor:pointer;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.gbtn span{font-size:26px}.gbtn.on{border-color:var(--g);background:#f6cf7433}
+#mic.on{background:#e2304f;animation:pulse 1s infinite}
+.ok{color:#7dffb5}.warn{color:#ffd27a}
+@media (min-width:900px){.game{display:grid;grid-template-columns:minmax(0,1fr) 390px;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}.g-top,.g-pl{grid-column:1/3}.g-sw{min-height:0}.g-side{min-height:0;overflow-y:auto}}
+@media (orientation:landscape) and (max-height:560px){.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,44%);grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}.g-top,.g-pl{grid-column:1/3}.g-sw{min-height:0}.g-side{min-height:0;overflow-y:auto}.st-head{height:54px}.crow textarea{height:48px}.hero{height:150px}.tcard.sm{min-height:112px}}
+/* ---- modal / misc ---- */
+#ov{position:fixed;inset:0;background:#0b0420cc;display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+#ov.on{display:flex}
+.mod{max-width:540px;width:100%;max-height:92vh;overflow:auto;animation:pop .3s;display:flex;flex-direction:column;gap:10px}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.quote{background:var(--pa);color:var(--pi);border-radius:12px;padding:8px 12px;border-left:5px solid var(--pk)}
+.callout{background:#ffffff12;border:1px solid var(--g2);border-radius:12px;padding:8px 12px;font-size:14px}
+.stamp{align-self:center;font-family:Mitr;font-size:18px;padding:4px 16px;border:3px solid;border-radius:10px;transform:rotate(-4deg);animation:stamp .5s}
+.stamp.ok{color:#7dffb5}.stamp.no{color:#ff7d9b}
+@keyframes stamp{from{transform:scale(2.4) rotate(-12deg);opacity:0}}
+#toast{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:6px;width:min(92vw,440px);pointer-events:none}
+.tst{background:#2a1060f2;border:1px solid var(--g);padding:8px 14px;border-radius:12px;animation:pop .25s;font-size:14.5px}
+.tst.err{background:#7a1630f2;border-color:#ff8aa5}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:70;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(112vh) rotate(760deg)}}
+.vbig{font-size:80px;animation:float 2s ease-in-out infinite;filter:drop-shadow(0 0 30px #f6cf74)}
+.bigcode{font-family:Mitr;font-size:44px;letter-spacing:10px;color:var(--g)}
+.prow{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #ffffff14}.prow>span:nth-child(2){flex:1}
+.award{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.award>div{background:#ffffff12;border:1px solid var(--g2);border-radius:12px;padding:8px;text-align:center;font-size:14px}
+.book{background:radial-gradient(circle at 50% 0,#fffdf6,#f3e1bd);color:var(--pi);border-radius:14px;padding:14px;border:3px double var(--g2);max-height:60vh;overflow:auto}
+.book p{margin-bottom:8px}.book .s{font-style:italic;color:#7a3a9a;font-size:14px}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:9px;height:9px;border-radius:50%;background:#ffffff40}.dots i.on{background:var(--g)}
+ul.rl{padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:14.5px}
+.spin{font-size:60px;text-align:center;animation:float 1.2s infinite}
+table.ft{width:100%;border-collapse:collapse;font-size:14px}table.ft td,table.ft th{padding:5px;border-bottom:1px solid #ffffff22;text-align:left}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="ov"></div><div id="toast"></div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+'use strict';
+/* ===== UTILITIES ===== */
+const $=(s,r=document)=>r.querySelector(s);
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rnd(a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+const fill=(t,o)=>t.replace(/\{(\w)\}/g,(m,k)=>o[k]!=null?o[k]:'');
+function el(tag,props,...kids){const e=document.createElement(tag);if(props)for(const k in props){const v=props[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k==='style')e.style.cssText=v;else if(k==='value')e.value=v;else if(k.startsWith('on')&&typeof v==='function')e.addEventListener(k.slice(2).toLowerCase(),v);else e.setAttribute(k,v===true?'':String(v));}
+ for(const c of kids.flat(Infinity)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}return e;}
+function put(node,...kids){node.replaceChildren(...kids.flat(Infinity).filter(x=>x!=null&&x!==false));}
+const Store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+function toast(msg,type){const t=$('#toast');const d=el('div',{class:'tst'+(type==='err'?' err':''),text:msg});t.append(d);setTimeout(()=>d.remove(),type==='err'?4500:2900);while(t.children.length>4)t.firstChild.remove();}
+const SEG=(typeof Intl!=='undefined'&&Intl.Segmenter)?new Intl.Segmenter('th',{granularity:'word'}):null;
+function wc(s){s=String(s||'').trim();if(!s)return 0;if(SEG){let n=0;for(const x of SEG.segment(s))if(x.isWordLike)n++;return n;}let n=0;for(const p of s.split(/\s+/))n+=/[\u0E00-\u0E7F]/.test(p)?Math.max(1,Math.round(p.length/4)):1;return n;}
+function dropWord(t,w){if(!SEG)return t.split(w).join('');let o='';for(const x of SEG.segment(t))if(x.segment!==w)o+=x.segment;return o;}
+
+/* ===== ORIGINAL SVG ART ===== */
+let AID=0;
+const STARPTS=[[12,10],[30,24],[52,8],[78,18],[104,6],[132,22],[150,9],[176,16],[192,32],[64,30],[118,34],[24,40]];
+function stars(n,c){return `<g fill="${c||'#fff'}">`+STARPTS.slice(0,n).map(([x,y],i)=>`<circle class="twk" style="animation-delay:${(i*.37).toFixed(2)}s" cx="${x}" cy="${y}" r="${i%3?0.9:1.5}"/>`).join('')+'</g>';}
+function tree(x,y,s,c){return `<path d="M${x} ${y-26*s} L${x+10*s} ${y-10*s} L${x+5*s} ${y-10*s} L${x+13*s} ${y} L${x-13*s} ${y} L${x-5*s} ${y-10*s} L${x-10*s} ${y-10*s}Z" fill="${c}"/><rect x="${x-2*s}" y="${y}" width="${4*s}" height="${5*s}" fill="#4a2a18"/>`;}
+function house(x,w,h,c,r){return `<rect x="${x}" y="${100-h}" width="${w}" height="${h}" fill="${c}"/><path d="M${x-3} ${100-h} L${x+w/2} ${100-h-w*0.6} L${x+w+3} ${100-h}Z" fill="${r}"/><rect x="${x+w/2-3}" y="${100-h+6}" width="6" height="7" rx="1" fill="#ffd96b"/>`;}
+const WAVES=(a,b,c)=>`<path d="M0 62 Q25 54 50 62 T100 62 T150 62 T200 62 V110 H0Z" fill="${a}"/><path d="M0 76 Q25 68 50 76 T100 76 T150 76 T200 76 V110 H0Z" fill="${b}"/><path d="M0 92 Q25 85 50 92 T100 92 T150 92 T200 92 V110 H0Z" fill="${c}"/>`;
+const glow=(pts,c,r)=>`<g fill="${c}">`+pts.map(([x,y],i)=>`<circle class="twk" style="animation-delay:${i*.4}s" cx="${x}" cy="${y}" r="${r||1.4}"/>`).join('')+'</g>';
+function sceneSVG(k){const u='ag'+(++AID);const sky=(a,b)=>`<defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="200" height="110" fill="url(#${u})"/>`;let s;
+ switch(k){
+ case 'sea':s=sky('#7fd0ff','#2f6fd0')+'<circle cx="160" cy="26" r="12" fill="#ffe27a"/><path d="M20 30 q6-6 12 0 q6-6 12 0" stroke="#fff" fill="none" stroke-width="1.5"/>'+WAVES('#3a8fe0','#2368c0','#174b95')+'<g transform="translate(62 86)"><ellipse rx="9" ry="5" fill="#ff9b4a"/><path d="M8 0 L15 -5 L15 5Z" fill="#ff7a2a"/><circle cx="-4" cy="-1" r="1.2" fill="#222"/></g><g transform="translate(140 98) scale(-1 1)"><ellipse rx="7" ry="4" fill="#ff86c0"/><path d="M6 0 L12 -4 L12 4Z" fill="#e2468f"/><circle cx="-3" cy="-1" r="1" fill="#222"/></g><g fill="none" stroke="#dff4ff" stroke-width=".8"><circle cx="50" cy="80" r="2" class="twk"/><circle cx="54" cy="72" r="1.4" class="twk" style="animation-delay:.6s"/><circle cx="130" cy="88" r="1.8" class="twk"/></g><path d="M175 110 q-4-14 2-24 q4 10 0 24Z M182 110 q2-12 8-18 q-2 10-4 18Z" fill="#3ed5a0"/>';break;
+ case 'ship':s=sky('#3a2a7a','#ff9eb5')+stars(6)+'<circle cx="40" cy="26" r="10" fill="#fff4c4"/>'+WAVES('#4a5fd0','#33409f','#222c78')+'<g transform="translate(100 66)"><path d="M-34 0 H34 L26 14 H-26Z" fill="#6b3a1e"/><rect x="-26" y="2" width="52" height="3" fill="#ffd36b"/><rect x="-1.5" y="-44" width="3" height="44" fill="#4a2a18"/><path d="M2 -40 Q22 -26 2 -8Z" fill="#fff6e6"/><path d="M-2 -36 Q-20 -24 -2 -10Z" fill="#f3e1c0"/><path d="M1.5 -44 H14 L11 -40 L14 -36 H1.5Z" fill="#1a1a2a"/><circle cx="7" cy="-40" r="1.5" fill="#fff"/></g>';break;
+ case 'forest':s=sky('#1c4f6b','#0c2a22')+stars(8,'#fff9c4')+'<circle cx="165" cy="22" r="9" fill="#fff4c4"/><path d="M0 80 Q50 66 100 78 T200 72 V110H0Z" fill="#12402e"/>'+tree(20,90,1.2,'#1f6b47')+tree(48,84,1,'#2a8a5a')+tree(150,86,1.1,'#1f6b47')+tree(182,92,1.3,'#2a8a5a')+tree(120,90,.8,'#3aa36c')+'<path d="M0 100 Q100 90 200 100 V110 H0Z" fill="#0b2e20"/><rect x="88" y="94" width="3" height="6" fill="#fff"/><ellipse cx="89.5" cy="94" rx="7" ry="4" fill="#ff5fa2"/><circle cx="86" cy="93" r="1" fill="#fff"/><circle cx="92" cy="92.5" r="1" fill="#fff"/><rect x="102" y="96" width="2" height="4" fill="#fff"/><ellipse cx="103" cy="96" rx="4" ry="2.5" fill="#7dd3ff"/>'+glow([[70,60],[110,52],[135,66],[30,58],[95,70],[160,60]],'#fff27a');break;
+ case 'desert':s=sky('#ffcf6b','#ff7a9c')+'<circle cx="60" cy="40" r="20" fill="#fff1a8" opacity=".9"/><path d="M0 78 Q40 62 90 76 T200 70 V110H0Z" fill="#f2a65a"/><path d="M0 94 Q60 80 120 94 T200 90 V110H0Z" fill="#e08a3c"/><g fill="#fff1d6"><rect x="122" y="58" width="44" height="20"/><rect x="118" y="50" width="6" height="28"/><rect x="164" y="50" width="6" height="28"/></g><path d="M130 58 Q144 30 158 58Z" fill="#ffd36b"/><path d="M144 34 V28" stroke="#ffd36b" stroke-width="2"/><path d="M116 50 q4-8 8 0Z M162 50 q4-8 8 0Z" fill="#ff86c0"/><path d="M140 78 v-10 a4 4 0 0 1 8 0 v10Z" fill="#8a4a2a"/><path d="M30 96 q4-18 2-30" stroke="#7a4a20" stroke-width="3" fill="none"/><path d="M32 66 q-14-2-18 6 M32 66 q12-6 18 2 M32 66 q-6-10-14-10 M32 66 q8-10 16-8" stroke="#2f9a5a" stroke-width="3" fill="none" stroke-linecap="round"/><g class="lan"><path d="M72 52 Q86 47 100 52 L98 55 Q86 51 74 55Z" fill="#a24bd0"/><path d="M74 55 l-2 3 M80 54 l-1 3 M86 54 v3 M92 54 l1 3 M98 55 l2 3" stroke="#ffd36b"/></g>';break;
+ case 'cave':s=sky('#3d0d33','#12051a')+'<path d="M0 0 H200 V14 L190 30 L182 12 L170 26 L160 10 L148 34 L138 12 L124 24 L112 8 L100 30 L88 10 L76 22 L64 8 L52 32 L40 12 L28 24 L16 10 L6 28 L0 14Z" fill="#250820"/><path d="M0 96 Q100 84 200 96 V110H0Z" fill="#1d0718"/><path d="M40 96 q-6-12 0-22 q2 8 6 4 q4 10-6 18Z" fill="#ff7a2a"/><path d="M41 94 q-3-6 0-11 q3 6 1 11Z" fill="#ffd36b"/><path d="M160 96 q-6-12 0-22 q2 8 6 4 q4 10-6 18Z" fill="#5fb0ff"/><path d="M161 94 q-3-6 0-11 q3 6 1 11Z" fill="#dff4ff"/><g fill="#3ed5c0"><path d="M92 96 l5-18 l5 18Z"/><path d="M100 96 l6-26 l6 26Z" fill="#7df0e0"/><path d="M110 96 l4-14 l4 14Z"/></g>'+glow([[70,50],[130,44],[150,62],[56,70]],'#ff86c0',1.3);break;
+ case 'town':s=sky('#ffb3d4','#7a4ad0')+'<circle cx="34" cy="24" r="11" fill="#fff1a8"/><ellipse cx="150" cy="22" rx="14" ry="5" fill="#fff" opacity=".7"/><ellipse cx="160" cy="19" rx="9" ry="5" fill="#fff" opacity=".7"/>'+house(8,24,30,'#ffe3b0','#e2468f')+house(40,20,40,'#d9c8ff','#4d74ff')+house(68,28,26,'#bff0e6','#c9923a')+house(104,22,46,'#ffd0e4','#8d55ff')+house(134,26,32,'#fff1c4','#e2468f')+house(168,22,38,'#cfe3ff','#127a8a')+'<rect x="0" y="100" width="200" height="10" fill="#5a2a8a"/><g class="lan"><path d="M90 50 q0-10 6-10 q6 0 6 10 q-6 8-12 0Z" fill="#ff5f7a"/><path d="M96 58 v10" stroke="#fff" stroke-width=".6"/><path d="M120 40 q0-9 5-9 q5 0 5 9 q-5 7-10 0Z" fill="#ffd36b"/><path d="M125 47 v10" stroke="#fff" stroke-width=".6"/></g>';break;
+ case 'night':s=sky('#0d1b4d','#4a2490')+stars(12)+'<circle cx="150" cy="30" r="16" fill="#fff4c4"/><circle cx="157" cy="25" r="14" fill="#1a2560"/><path d="M0 84 Q60 74 120 84 T200 80 V110H0Z" fill="#1a0f40"/><rect x="0" y="92" width="200" height="18" fill="#2a3a8a" opacity=".6"/>'+[[40,40],[70,28],[100,46],[124,34],[60,58]].map(([x,y],i)=>`<g class="lan" style="animation-delay:${i*.6}s"><rect x="${x-4}" y="${y-5}" width="8" height="10" rx="3" fill="#ffb35c"/><rect x="${x-3}" y="${y-3}" width="6" height="6" rx="2" fill="#ffe9a0"/></g>`).join('')+'<g fill="#2a184f"><rect x="20" y="70" width="10" height="16"/><path d="M18 70 L25 60 L32 70Z"/><rect x="170" y="66" width="12" height="20"/><path d="M168 66 L176 54 L184 66Z"/></g>';break;
+ case 'ice':s=sky('#a8e4ff','#6a72e0')+stars(6)+'<path d="M0 80 L30 44 L56 76 L90 36 L130 78 L160 46 L200 74 V110 H0Z" fill="#e6f6ff"/><path d="M30 44 L22 54 L30 52 L38 56Z M90 36 L80 50 L92 46 L100 50Z M160 46 L152 56 L162 54 L170 58Z" fill="#fff"/><g fill="#bfe9ff" stroke="#fff" stroke-width=".8"><path d="M90 92 V60 L96 46 L102 60 V92Z"/><path d="M104 92 V54 L112 32 L120 54 V92Z"/><path d="M122 92 V62 L128 50 L134 62 V92Z"/></g><path d="M108 92 v-12 a4 4 0 0 1 8 0 v12Z" fill="#7aa8ff"/><path d="M0 92 Q100 86 200 92 V110H0Z" fill="#f4fbff"/><g fill="#fff">'+[[20,20],[60,14],[140,24],[180,12],[44,60],[170,70]].map(([x,y],i)=>`<text class="twk" style="animation-delay:${i*.4}s" x="${x}" y="${y}" font-size="7">❄</text>`).join('')+'</g>';break;
+ default:s=sky('#3b1d7a','#ff8fc6')+stars(10)+'<circle cx="34" cy="24" r="10" fill="#fff4c4"/><path d="M0 84 Q50 66 100 80 T200 76 V110H0Z" fill="#3a1a78"/><g fill="#f6ecff"><rect x="76" y="50" width="48" height="40"/><rect x="66" y="38" width="14" height="52"/><rect x="120" y="38" width="14" height="52"/><rect x="93" y="30" width="14" height="22"/></g><g fill="#ff6fae"><path d="M64 38 L73 18 L82 38Z"/><path d="M118 38 L127 18 L136 38Z"/><path d="M91 30 L100 8 L109 30Z"/></g><path d="M76 50 h48 v4 h-48Z" fill="#c9a6ff"/><g fill="#ffd36b"><rect x="71" y="48" width="4" height="7" rx="2"/><rect x="125" y="48" width="4" height="7" rx="2"/><rect x="98" y="36" width="4" height="7" rx="2"/><rect x="84" y="60" width="4" height="7" rx="2"/><rect x="112" y="60" width="4" height="7" rx="2"/></g><path d="M92 90 V76 a8 8 0 0 1 16 0 V90Z" fill="#7a4ab8"/><path d="M100 8 V2 L107 4 L100 6Z M73 18 V12 L79 14 L73 16Z M127 18 V12 L133 14 L127 16Z" fill="#ffd36b"/><path d="M0 96 Q60 86 120 98 T200 94 V110H0Z" fill="#22104f"/>'+glow([[50,40],[150,44],[170,30]],'#ffd36b',1.6);}
+ return `<svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}</svg>`;}
+function artNode(k,cls){const d=document.createElement('div');d.className='art '+(cls||'');d.innerHTML=sceneSVG(k);return d;}
+function sceneOf(t){const s=t.title+t.place;return /น้ำแข็ง|หิมะ|แช่แข็ง/.test(s)?'ice':/ทะเลทราย/.test(s)?'desert':/เรือโจร|เรือสำราญ|แข่งเรือ|ล่องเรือ/.test(s)?'ship':/ทะเล|ใต้น้ำ|มหาสมุทร|แม่น้ำ|ชายหาด|ลอยน้ำ/.test(s)?'sea':/ใต้พิภพ|ใต้ดิน|ถ้ำ|มืด|ห้องลับ|ทดลอง/.test(s)?'cave':/ป่า|ทุ่ง|สวน|สนาม|ผา|วัด|ลานฝึก/.test(s)?'forest':/เมือง|ห้าง|ตลาด|บูทีก|โรงเตี๊ยม|หมู่บ้าน/.test(s)?'town':/จันทร์|คืน|ห้องนอน/.test(s)?'night':'castle';}
+
+/* ===== CARD DATABASE ===== */
+const CHAR_RAW=[
+['cin','ซินเดอเรลล่า','👠','hero','สาวใจดีผู้ทำงานบ้านเก่งที่สุดในอาณาจักร','เล่าอย่างสุภาพ แต่แอบประชดเบา ๆ'],
+['snow','สโนว์ไวท์','🍎','hero','เจ้าหญิงผู้เป็นเพื่อนกับสัตว์ป่าทุกตัว','ชอบชวนสัตว์มาร่วมเรื่อง'],
+['ariel','แอเรียล','🧜‍♀️','hero','นางเงือกผู้หลงใหลข้าวของจากโลกมนุษย์','ตื่นเต้นกับสิ่งของทุกชิ้น'],
+['belle','เบลล์','📚','hero','หนอนหนังสือผู้กล้าหาญและช่างสังเกต','เล่าเหมือนอ่านหนังสือให้ฟัง'],
+['rap','ราพันเซล','🌞','hero','เจ้าหญิงผมยาวผู้อยากออกไปเห็นโลกกว้าง','ตื่นเต้นราวกับเห็นทุกอย่างครั้งแรก'],
+['elsa','เอลซ่า','❄️','hero','ราชินีผู้เสกน้ำแข็งได้ แต่บางวันก็คุมพลังไม่อยู่','สุขุม แต่ชอบทำของแข็งตัวโดยไม่ตั้งใจ'],
+['anna','แอนนา','🌷','hero','เจ้าหญิงสายลุยผู้พูดเร็วกว่าคิด','พูดรัว ๆ แล้วค่อยคิดทีหลัง'],
+['moana','โมอาน่า','🌊','hero','นักเดินเรือผู้ฟังเสียงมหาสมุทร','ชวนทุกคนออกผจญภัย'],
+['mulan','มู่หลาน','🏮','hero','นักรบผู้ใช้ไหวพริบแทนกำลัง','วางแผนเป็นขั้นเป็นตอน'],
+['tiana','เทียน่า','🐸','hero','เชฟขยันผู้ฝันอยากมีร้านของตัวเอง','ทุกเรื่องต้องมีอาหาร'],
+['alad','อะลาดิน','🕌','hero','หนุ่มเจ้าไหวพริบใจดีแห่งตลาดทะเลทราย','หาทางรอดแบบหักมุม'],
+['herc','เฮอร์คิวลิส','💪','hero','ฮีโร่พลังช้างสารที่บางครั้งก็ซุ่มซ่าม','แก้ปัญหาด้วยกล้ามก่อนเสมอ'],
+['peter','ปีเตอร์แพน','🪶','hero','เด็กชายผู้ไม่ยอมโตและบินได้','ทำให้ทุกอย่างกลายเป็นเกม'],
+['male','มาเลฟิเซนต์','🖤','villain','ผู้วิเศษสายมืดผู้เกลียดการถูกลืมเชิญ','พูดช้า ๆ อย่างน่าขนลุก'],
+['urs','เออร์ซูล่า','🐙','villain','แม่มดทะเลผู้ชอบทำสัญญาแปลก ๆ','ยื่นข้อเสนอที่ฟังดูดีเกินจริง'],
+['jafar','จาฟาร์','🐍','villain','ที่ปรึกษาเจ้าแผนการผู้หมายตาบัลลังก์','กระซิบวางแผนตลอดเวลา'],
+['scar','สการ์','😼','villain','สิงโตเจ้าเล่ห์ผู้ชอบประชดประชัน','ประชดทุกประโยค'],
+['hades','ฮาเดส','🔥','villain','เจ้าแห่งใต้พิภพผู้หัวร้อนง่าย','ใจร้อน ผมลุกเป็นไฟ'],
+['cru','ครูเอลล่า','🧥','villain','นักแฟชั่นตัวแสบผู้หลงใหลลายจุด','วิจารณ์แฟชั่นของทุกคน'],
+['hook','กัปตันฮุก','🪝','villain','กัปตันโจรสลัดผู้กลัวเสียงติ๊กต่อก','อวดเก่งแต่ขี้ตกใจ'],
+['queen','ราชินีใจร้าย','🪞','villain','ราชินีผู้ถามกระจกวิเศษทุกเช้า','หลงตัวเองสุด ๆ'],
+['gaston','แกสตัน','🏹','villain','หนุ่มหล่อผู้มั่นใจเกินร้อย','ชมตัวเองทุกโอกาส'],
+['simba','ซิมบ้า','🦁','magic','ราชสีห์หนุ่มผู้กำลังเรียนรู้การเป็นผู้นำ','จริงจังเรื่องหน้าที่'],
+['timon','ทีโมน','🐿️','magic','เพื่อนตัวจิ๋วปากไวผู้รักการพักผ่อน','ชวนทุกคนชิล'],
+['pumbaa','พุมบ้า','🐗','magic','หมูป่าใจดีผู้ซื่อสัตย์ที่สุด','ซื่อ ๆ แต่ฮาไม่ตั้งใจ'],
+['stitch','สติทช์','👽','magic','เอเลี่ยนตัวป่วนผู้กำลังหัดเป็นเด็กดี','พังข้าวของโดยไม่ตั้งใจ'],
+['olaf','โอลาฟ','⛄','magic','ตุ๊กตาหิมะผู้รักอ้อมกอดอุ่น ๆ','มองโลกในแง่ดีเกินเหตุ'],
+['genie','จีนี่','🧞','magic','ยักษ์ตะเกียงผู้เปลี่ยนร่างได้ไม่จำกัด','เปลี่ยนเสียงและบทบาทตลอด'],
+['mushu','มูชู','🐉','magic','มังกรตัวจิ๋วผู้อยากเป็นฮีโร่','โม้เก่งเกินตัว'],
+['pascal','ปาสคาล','🦎','magic','กิ้งก่าเปลี่ยนสีผู้รู้ทุกความลับ','สื่อสารด้วยสีหน้า'],
+['sven','สเวน','🦌','magic','กวางเรนเดียร์ผู้ภักดีและรักแครอท','ตอบทุกอย่างด้วยแครอท'],
+['abu','อาบู','🐒','magic','ลิงจอมฉกผู้ชอบของแวววาว','หยิบของทุกชิ้นที่เห็น']];
+const CHARS=CHAR_RAW.map(([id,name,emo,grp,bio,style])=>({id,name,emo,grp,bio,style}));
+const CH=Object.fromEntries(CHARS.map(c=>[c.id,c]));
+const GRPN={hero:'👑 เจ้าหญิงและฮีโร่',villain:'😈 วายร้าย',magic:'✨ สัตว์และผู้วิเศษ'};
+
+const THEME_RAW=`🧊|เอลซ่าเผลอแช่แข็งงานเลี้ยงในปราสาท|ห้องจัดเลี้ยงในปราสาท|elsa,anna,olaf|ถ้วยซุป,โคมระย้า,เค้กชั้นสูง
+🧪|สติทช์หนีออกจากห้องทดลองเวทมนตร์|ห้องทดลองใต้ดิน|stitch,genie,pascal|ขวดยาเรืองแสง,กรงทองเหลือง,ปุ่มสีแดง
+😈|มาเลฟิเซนต์จัดงานประชุมวายร้าย|ห้องประชุมบนยอดผาหมอก|male,urs,jafar,hades|ไมโครโฟนวิเศษ,ป้ายชื่อ,ถาดคุกกี้
+💎|แอเรียลพบหีบสมบัติปริศนา|ซากเรือใต้ทะเลลึก|ariel,urs,hook|หีบเก่า,ส้อมประหลาด,เปลือกหอยร้องเพลง
+🏆|ซิมบ้าจัดการแข่งขันราชสีห์|ผาหินกลางทุ่งหญ้า|simba,timon,pumbaa,scar|ถ้วยรางวัล,นกหวีด,ธงลายเสือ
+🍳|อะลาดินกับจีนี่ลงแข่งทำอาหาร|เวทีครัวกลางตลาด|alad,genie,tiana,abu|กระทะวิเศษ,หม้อกัมโบ้,พรมบิน
+💌|ซินเดอเรลล่าทำบัตรเชิญวิเศษหาย|บันไดหน้าพระราชวัง|cin,gaston,pascal|บัตรเชิญสีทอง,รถม้า,หมวกขนนก
+🏖️|วันหยุดพักร้อนของเหล่าวายร้าย|ชายหาดส่วนตัว|hades,cru,hook,queen|ร่มชายหาด,ครีมกันแดด,เรือยาง
+💒|งานแต่งงานที่วุ่นวายที่สุดในอาณาจักร|โบสถ์กลางสวนดอกไม้|belle,gaston,olaf,mushu|แหวน,ช่อดอกไม้,เค้กแต่งงาน
+🪄|การแข่งขันเวทมนตร์ประจำปี|ลานประลองเวทมนตร์|elsa,genie,male,hades|ไม้เท้าคริสตัล,ถ้วยรางวัลแก้ว,ม่านควัน
+🌲|การผจญภัยในป่าต้องมนตร์|ป่าลึกที่ต้นไม้พูดได้|snow,rap,pascal,sven|โคมลอย,แผนผังขาดวิ่น,เห็ดเรืองแสง
+🏙️|เจ้าหญิงหลงทางกลางเมืองใหญ่|ตลาดนัดกลางเมือง|rap,anna,abu|กระเป๋าผ้า,ร่มลายดอก,ป้ายบอกทาง
+🏴‍☠️|ภารกิจขโมยสมบัติของกัปตันฮุก|เรือโจรสลัดกลางหมอก|peter,hook,moana|หีบเหรียญ,ดาบไม้,ธงหัวกะโหลก
+🌙|คืนที่สัตว์วิเศษพูดได้ทั้งเมือง|จัตุรัสใต้แสงจันทร์|pumbaa,sven,pascal,abu|โคมไฟ,ระฆัง,ก้อนขนมปังยักษ์
+🛳️|เรือสำราญของเหล่าตัวร้าย|ดาดฟ้าเรือสำราญหรู|urs,cru,jafar,scar|สระว่ายน้ำ,บุฟเฟต์,เสื้อชูชีพลายจุด
+🥋|มู่หลานเปิดโรงเรียนฝึกฮีโร่|ลานฝึกบนกำแพงเมือง|mulan,mushu,herc|ธงผืนใหญ่,กลองศึก,ชุดเกราะไม้ไผ่
+🦷|เฮอร์คิวลิสกลัวการไปหาหมอฟัน|คลินิกบนยอดโอลิมปัส|herc,hades,timon|เก้าอี้หมุน,แปรงสีฟันยักษ์,ลูกอม
+💄|ราชินีใจร้ายเปิดร้านเสริมสวย|ร้านเสริมสวยในหอคอยมืด|queen,rap,cru|หวีประดับเพชร,ครีมลึกลับ,ไดร์เป่าผม
+🏜️|โอลาฟอยากเห็นทะเลทราย|ทะเลทรายร้อนระอุ|olaf,alad,abu,genie|ร่มกันแดด,ถังน้ำแข็ง,พรมบิน
+🍲|เทียน่าเปิดภัตตาคารลอยน้ำ|ภัตตาคารบนแม่น้ำ|tiana,ariel,pumbaa|เมนูเลื่อมทอง,ช้อนเงิน,หม้อซุปยักษ์
+🎀|งานประกวดนางงามอาณาจักรสัตว์|เวทีกลางป่า|pumbaa,sven,pascal,timon|สายสะพาย,มาลัยดอกไม้,ไมโครโฟน
+🛍️|ปีเตอร์แพนพาทุกคนบินไปห้างสรรพสินค้า|ห้างใหญ่กลางเมือง|peter,anna,stitch|ฝุ่นนางฟ้า,รถเข็น,บันไดเลื่อน
+💪|แกสตันจัดประกวดหนุ่มหล่อ|โรงเตี๊ยมกลางหมู่บ้าน|gaston,herc,alad|ถ้วยรางวัล,หวี,ภาพวาดตัวเอง
+👗|ครูเอลล่าเปิดร้านแฟชั่นสุดแปลก|บูทีกหรูกลางเมือง|cru,belle,elsa|ชุดราตรี,กรรไกรเงิน,ผ้าลายจุด
+🎩|จาฟาร์แอบเปิดชมรมนักมายากล|ห้องลับใต้พระราชวัง|jafar,genie,abu|ไม้เท้างู,หมวกทรงสูง,ไพ่วิเศษ
+⛵|โมอาน่าพาทุกคนล่องเรือหาเกาะลับ|มหาสมุทรกว้างใหญ่|moana,ariel,hook|ใบเรือ,เปลือกหอย,เข็มทิศ
+🐚|เออร์ซูล่าเปิดร้านขายเสียงมือสอง|ร้านลึกลับใต้น้ำ|urs,ariel,scar|ขวดเสียง,สร้อยเปลือกหอย,สัญญาปริศนา
+📝|สการ์พยายามเป็นติวเตอร์|ห้องเรียนในถ้ำ|scar,simba,timon,pumbaa|กระดานดำ,ชอล์ก,สมุดการบ้าน
+🎂|ฮาเดสจัดงานวันเกิดสุดหลอน|ห้องโถงใต้พิภพ|hades,herc,male|เทียนเปลวสีฟ้า,ลูกโป่ง,ของขวัญปริศนา
+🏅|สโนว์ไวท์จัดงานกีฬาสีคนแคระ|สนามหญ้าหน้ากระท่อม|snow,queen,olaf|นกหวีด,เชือกชักเย่อ,ตะกร้าผลไม้
+📖|เบลล์เปิดห้องสมุดวิเศษ|ห้องสมุดสูงเสียดฟ้า|belle,mushu,jafar|หนังสือบินได้,บันไดไม้,ที่คั่นหนังสือ
+🎤|การประกวดร้องเพลงในปราสาทน้ำแข็ง|ปราสาทน้ำแข็งบนยอดผา|elsa,ariel,olaf,sven|ไมโครโฟนน้ำแข็ง,ม่านแสงเหนือ,แครอท
+🌑|วันที่เวทมนตร์ทั้งหมดหายไป|ทั่วทั้งดินแดน|genie,male,elsa,peter|ตะเกียงว่างเปล่า,ไม้เท้าหัก,สมุดคาถา
+🛏️|ปาร์ตี้ชุดนอนของเหล่าเจ้าหญิง|ห้องนอนบนยอดหอ|rap,belle,cin,moana|หมอนขนนก,ผ้าห่มลายจุด,ป๊อปคอร์น
+🗺️|พุมบ้ากับทีโมนเปิดบริษัททัวร์|ป่าดงดิบ|pumbaa,timon,stitch|ธงนำเที่ยว,กล้องถ่ายรูป,รถบัสไม้
+🚣|การแข่งเรือของเหล่าตัวละคร|แม่น้ำสายยาว|moana,hook,mulan,sven|ไม้พาย,ธงเส้นชัย,นกหวีด
+🐉|มูชูอยากเป็นมังกรตัวใหญ่|วัดบนยอดผาสูง|mushu,mulan,male|คัมภีร์เก่า,ฆ้อง,ธูปหอม
+🏚️|คืนพายุที่ทุกคนติดอยู่ในโรงเตี๊ยม|โรงเตี๊ยมกลางพายุ|anna,sven,gaston,cru|เตาผิง,ซุปร้อน,สำรับไพ่เก่า
+🪑|สติทช์ได้เป็นผู้ปกครองหนึ่งวัน|ท้องพระโรง|stitch,simba,queen|บัลลังก์,คทา,ตราประทับ
+🔍|การเดินทางตามหามงกุฎที่หายไป|ทางเดินลับในพระราชวัง|rap,pascal,jafar,alad|ไฟฉาย,เชือก,แผนผังลับ`;
+const THEMES=THEME_RAW.trim().split('\n').map((l,i)=>{const [icon,title,place,cast,objs]=l.split('|');return{id:'th'+(i+1),icon,title,place,cast:cast.split(','),objs:objs.split(',')};});
+const TH=Object.fromEntries(THEMES.map(t=>[t.id,t]));
+
+const WORDS=[['เจ้าหญิง','ลูกสาวของพระราชาที่สวมมงกุฎเล็ก ๆ'],['เจ้าชาย','ลูกชายของพระราชาที่มักขี่ม้าขาวมา'],['มังกร','สัตว์ยักษ์มีปีกที่พ่นไฟได้'],['ปราสาท','อาคารหลังใหญ่ที่มีป้อมสูงตระหง่าน'],['เวทมนตร์','พลังวิเศษที่เปลี่ยนผักเป็นรถม้าได้'],['มงกุฎ','สิ่งที่ส่องประกายอยู่บนศีรษะของผู้ปกครอง'],['รองเท้า','สิ่งที่ซินเดอเรลล่าทำหล่นไว้บนบันได'],['กระจก','ของที่ราชินีใจร้ายชอบถามคำถามทุกเช้า'],['แอปเปิล','ผลไม้สีแดงที่สโนว์ไวท์กัดแล้วหลับไป'],['ทะเล','ผืนน้ำกว้างใหญ่ที่แอเรียลกับโมอาน่ารัก'],['ดาว','จุดเล็ก ๆ ที่ระยิบระยับบนฟ้ายามค่ำคืน'],['ฝัน','สิ่งที่เราเห็นตอนหลับสนิท'],['ราชินี','ภรรยาของพระราชาผู้ปกครองวัง'],['แม่มด','หญิงชราที่ปรุงยาในหม้อใบใหญ่'],['โจรสลัด','พวกที่ล่องเรือปล้นของแบบกัปตันฮุก'],['ตะเกียง','ของเก่าที่จีนี่อาศัยอยู่ข้างใน'],['ไม้กายสิทธิ์','แท่งไม้ที่นางฟ้าแม่ทูนหัวใช้โบก'],['หิมะ','ปุยขาวเย็นเฉียบที่เอลซ่าเสกได้'],['เต้นรำ','สิ่งที่คู่รักทำกลางห้องโถงตอนดนตรีบรรเลง'],['เที่ยงคืน','เวลาที่เวทของซินเดอเรลล่าหมดลง'],['ป่า','ที่ที่มีต้นไม้หนาทึบซึ่งสโนว์ไวท์หลงเข้าไป'],['สมบัติ','ของมีค่าที่โจรสลัดชอบฝังไว้'],['คำสาป','สิ่งที่มาเลฟิเซนต์มอบให้ทารกในงานฉลอง'],['ฟักทอง','ผักสีส้มลูกโตที่กลายเป็นรถม้า'],['กุญแจ','ของชิ้นเล็กที่ใช้ไขประตูห้องลับ'],['หอคอย','สิ่งก่อสร้างสูงลิบที่ราพันเซลถูกขังไว้'],['แผนที่','กระดาษที่บอกทางไปยังขุมทรัพย์'],['กุหลาบ','ดอกไม้วิเศษในโหลแก้วที่กลีบค่อย ๆ ร่วง'],['จดหมาย','ของที่ส่งไปเชิญแขกมางานฉลอง'],['นาฬิกา','ของที่บอกเวลาและดังติ๊กต่อกไม่หยุด'],['ยาพิษ','สิ่งที่แม่มดแอบใส่ลงในผลไม้'],['ไม้กวาด','ของที่แม่มดใช้ขี่บินบนฟ้า'],['นางฟ้า','ผู้วิเศษใจดีมีปีกที่คอยช่วยเหลือทุกคน'],['พระราชา','ผู้ปกครองสูงสุดของแผ่นดิน'],['อาณาจักร','ดินแดนทั้งหมดที่ผู้ปกครองดูแล'],['ทองคำ','โลหะสีเหลืองอร่ามที่ทุกคนอยากได้'],['ความรัก','สิ่งที่ทำลายคำสาปได้ในทุกนิทาน'],['ฮีโร่','คนกล้าหาญที่มาช่วยทุกคนแบบเฮอร์คิวลิส'],['ตัวร้าย','คนแบบจาฟาร์หรือเออร์ซูล่า'],['ขอพร','สิ่งที่ทำกับจีนี่ได้สามครั้ง'],['ภูเขา','ที่สูงใหญ่ที่มู่หลานต้องข้ามไปให้ได้'],['เกาะ','ผืนดินกลางมหาสมุทรแบบบ้านของโมอาน่า'],['ห้องครัว','ห้องที่เทียน่าใช้ทำอาหารอร่อย ๆ'],['งานเลี้ยง','สิ่งที่จัดขึ้นในวังพร้อมอาหารและดนตรี'],['ความลับ','เรื่องที่ห้ามบอกใครเด็ดขาด']];
+const PHRASES=[['จริงเหรอ','เชื่อไหมว่าพุมบ้าเพิ่งได้รับเลือกเป็นนางงามประจำแผ่นดิน'],['ไม่เป็นไร','ฉันขอโทษนะที่เผลอทำซุปหกใส่ชุดของเธอเมื่อกี้'],['ช่วยด้วย','ตอนนี้ตัวละครของเธอกำลังจะตกจากหน้าผาสูง จะตะโกนว่าอะไรดี'],['ขอโทษ','เมื่อกี้มีคนเหยียบหางสการ์เข้าเต็มเท้า ต้องรีบพูดอะไรล่ะ'],['แน่นอน','เธอจะไปงานฉลองคืนนี้ด้วยใช่ไหม'],['ไม่จริง','มีข่าวลือว่ากัปตันฮุกกลัวเสียงติ๊กต่อกจนนอนไม่หลับ'],['เดี๋ยวก่อน','ทุกคนกำลังจะกินผลไม้อาบยาพิษกันหมดแล้ว'],['ขอบคุณ','นี่ ฉันมีของขวัญชิ้นพิเศษมาให้เธอด้วยนะ'],['โอ้โห','แล้วประตูก็เปิดออก เผยห้องที่มีเหรียญกองสูงเท่าตึก'],['ตายแล้ว','แล้วจู่ ๆ ป้อมทั้งหลังก็ถล่มลงมาต่อหน้าต่อตา'],['ไม่รู้สิ','ว่าแต่ใครเป็นคนขโมยของล้ำค่าไปกันแน่ล่ะ'],['ใช่แล้ว','เธอเป็นคนที่เห็นเหตุการณ์ทั้งหมดใช่ไหม'],['เป็นไปไม่ได้','และแล้วสการ์ก็ประกาศว่าจะเปิดร้านเบเกอรี่สำหรับเด็ก'],['ไปกันเถอะ','ทุกคนขึ้นเรือครบแล้ว พร้อมออกเดินทางด้วย'],['ฉันรู้แล้ว','ปริศนานี้ยากสุด ๆ ใครไขได้ก่อนจะได้รางวัลใหญ่'],['มีความสุขตลอดไป','นิทานเรื่องนี้ใกล้จบแบบที่นิทานทุกเรื่องชอบจบ'],['กาลครั้งหนึ่ง','ถ้าต้องเริ่มเล่านิทานใหม่ตั้งแต่ต้น ประโยคแรกจะเป็นอะไรดี'],['ระวังนะ','ข้างหลังเธอมีงูยักษ์กำลังจะฉกพอดี'],['ไม่ไหวแล้ว','ทุกคนต้องวิ่งรอบวังอีกร้อยรอบก่อนพระอาทิตย์ตก'],['เอาจริงดิ','ฮาเดสเพิ่งสมัครเข้าชมรมดับเพลิงของเมือง']];
+const GEST={laugh:['😂','หัวเราะ',['ฮ่าฮ่า','555','คิกคิก','ฮ่าๆ'],'แล้วพุมบ้าก็ลื่นล้มหน้าทิ่มใส่เค้กก้อนโตทั้งก้อน'],shrug:['🤷','ยักไหล่',[],'ไม่มีใครรู้เลยว่าสติทช์หายไปไหน'],point:['👉','ชี้นิ้ว',[],'ใครคือคนร้ายตัวจริงในห้องนี้ ชี้ตัวออกมาเลย'],shock:['😱','ทำท่าตกใจ',['กรี๊ด'],'ทันใดนั้นสัตว์ยักษ์ก็พังกำแพงเข้ามากลางงาน'],clap:['👏','ปรบมือ',[],'การแสดงของจีนี่จบลงอย่างยิ่งใหญ่ที่สุดในประวัติศาสตร์'],nod:['🙂','พยักหน้า',[],'เธอเห็นด้วยกับแผนนี้ใช่ไหม'],shake:['🙅','ส่ายหน้า',[],'เธอจะยอมให้แกสตันขึ้นครองบัลลังก์จริง ๆ เหรอ'],facepalm:['🤦','เอามือกุมหน้า',[],'โอลาฟเพิ่งเอาจมูกแครอทไปให้สเวนกินอีกแล้ว'],cross:['😤','กอดอก',[],'ทุกคนไม่ยอมฟังเธอเลยสักคน'],wave:['👋','โบกมือ',[],'เรือของโมอาน่ากำลังจะแล่นออกจากท่าแล้ว'],scratch:['😕','เกาหัว',[],'ปริศนาข้อนี้ยากจนแม้แต่จีนี่ยังงง'],bow:['🙇','โค้งคำนับ',[],'ผู้ปกครองแผ่นดินเสด็จเข้ามาในห้องโถงแล้ว'],thumbs:['👍','ชูนิ้วโป้ง',[],'แผนของฉันสุดยอดไปเลยใช่ไหมล่ะ'],wink:['😉','ขยิบตา',[],'เรื่องนี้รู้กันแค่เราสองคนนะ'],dance:['💃','เต้นส่ายตัว',[],'ดนตรีจังหวะสนุกดังขึ้นทั่วทั้งวัง'],think:['🤔','เท้าคางครุ่นคิด',[],'ลองคิดดูดี ๆ สิว่าใครแอบหยิบของไป'],heart:['💗','ทำมือรูปหัวใจ',[],'เจ้าชายกับเจ้าหญิงสบตากันเป็นครั้งแรก'],sigh:['😩','ถอนหายใจ',['เฮ้อ'],'งานกองโตยังรออยู่ แถมพรุ่งนี้ต้องทำอีก']};
+const L=s=>s.split(' ');
+const FOOD=L('เค้ก ขนม แอปเปิล พาย ซุป ข้าว ขนมปัง ช็อกโกแลต ไอศกรีม ผลไม้ กาแฟ คุกกี้ ไก่ทอด สลัด น้ำผึ้ง กัมโบ้ พิซซ่า บะหมี่ ส้มตำ มะม่วง กล้วย ลูกอม ฟักทอง แครอท ป๊อปคอร์น โดนัท แพนเค้ก');
+const COLORS=L('แดง เขียว น้ำเงิน เหลือง ชมพู ม่วง ขาว ดำ ส้ม ฟ้า ทอง น้ำตาล เทา');
+const ANIMALS=L('สิงโต แมว หมา สุนัข ม้า ปลา นก ลิง กบ หนู กวาง หมู หมูป่า มังกร งู ปู ช้าง หมี กิ้งก่า เป็ด ไก่ วาฬ ฉลาม ผีเสื้อ จระเข้ เต่า กระต่าย นกฮูก');
+const BODY=L('มือ ตา หัว ปาก จมูก หู ขา เท้า ผม แขน ไหล่ นิ้ว ฟัน หัวใจ ท้อง คอ');
+const WEATHER=L('ฝน หิมะ ลม แดด พายุ ฟ้าผ่า หมอก เมฆ รุ้ง อากาศ หนาว ร้อน');
+const TIMEW=L('เช้า บ่าย เย็น กลางคืน เที่ยงคืน เที่ยงวัน พรุ่งนี้ เมื่อวาน วันนี้ นาที ชั่วโมง ค่ำ');
+const FAMILY=L('พ่อ แม่ พี่ น้อง ลุง ป้า น้า ปู่ ย่า ยาย หลาน ลูก สามี ภรรยา');
+const SFX=L('ตูม ปัง โครม เปรี้ยง ฟิ้ว แกร๊ก ซู่ ตุ้บ บึ้ม เพล้ง ติ๊กต่อก วู้ว ฟึ่บ');
+const POLITE=L('ครับ ค่ะ คะ ขา ค่า ครับผม');
+const QW=L('ไหม มั้ย หรือเปล่า ทำไม อย่างไร ยังไง อะไร ใคร ที่ไหน เมื่อไร เหรอ หรือยัง');
+const VILLAINS=CHARS.filter(c=>c.grp==='villain').map(c=>c.name);
+const ACT_RAW={
+food:['🍰','เอ่ยชื่ออาหาร','ในงานฉลองนั้นมีอาหารอะไรวางเต็มโต๊ะบ้างนะ',FOOD],
+color:['🎨','เอ่ยชื่อสี','ชุดของเจ้าหญิงคืนนั้นเป็นสีอะไรกันนะ',COLORS],
+animal:['🐾','เอ่ยชื่อสัตว์','สัตว์ตัวไหนกันที่แอบตามมาด้วย',ANIMALS],
+body:['🖐️','เอ่ยถึงอวัยวะในร่างกาย','เธอว่าส่วนไหนของร่างกายที่โดนคำสาปก่อน',BODY],
+weather:['⛈️','พูดถึงสภาพอากาศ','ข้างนอกตอนนี้เป็นยังไงบ้าง',WEATHER],
+time:['⏰','พูดคำบอกเวลา','เรื่องนี้เกิดขึ้นช่วงไหนของวันกันนะ',TIMEW],
+family:['👪','เอ่ยถึงคนในครอบครัว','ใครในครอบครัวของตัวละครเธอจะโกรธที่สุด',FAMILY],
+villain:['😈','เอ่ยชื่อตัวร้ายดิสนีย์','คนที่อยู่เบื้องหลังความวุ่นวายนี้เป็นใครกันนะ',VILLAINS],
+sfx:['💥','เลียนเสียง (ตูม ปัง โครม…)','แล้วประตูก็ระเบิดออกเสียงดังสนั่น ดังแบบไหนนะ',SFX],
+polite:['🙏','พูดคำลงท้ายสุภาพ (ครับ/ค่ะ/คะ)','ตอบผู้ปกครองแผ่นดินด้วยความสุภาพที่สุดเลยนะ',POLITE],
+english:['🔤','ใช้ตัวอักษรภาษาอังกฤษ','ชื่อภาษาอังกฤษของคาถานี้คืออะไรนะ',null,'มีตัวอักษร A–Z อย่างน้อย 1 ตัว'],
+question:['❓','ตั้งคำถาม','ถ้าเจอคนแปลกหน้าในป่า เธอจะถามอะไรก่อนเลย',QW,'มีเครื่องหมาย ? หรือคำแสดงคำถาม เช่น ไหม อะไร ใคร ทำไม'],
+exclaim:['❗','ใช้เครื่องหมายอัศเจรีย์ (!)','ตะโกนให้ทั้งแผ่นดินได้ยินไปเลย',null,'มีเครื่องหมาย ! อย่างน้อย 1 ตัว'],
+sing:['🎵','ร้องเพลง (ลาลา / ♪)','ถึงเวลาที่ทุกคนจะร้องเพลงประจำแผ่นดินแล้ว',null,'มี “ลาลา” หรือ ♪ ♫ 🎵 🎶 หรือคำว่า ร้องเพลง/ฮัมเพลง'],
+long:['📜','เล่ายาวเกิน 35 คำ','เล่ารายละเอียดให้ครบทุกอย่างเลยนะ ห้ามข้ามสักนิด',null,'ท่อนเล่ามีมากกว่า 35 คำ'],
+short:['✂️','เล่าสั้นไม่เกิน 12 คำ','เวลาเหลือน้อยแล้ว เล่าสั้น ๆ พอ',null,'ท่อนเล่ามีไม่เกิน 12 คำ (ขั้นต่ำยังคือ 10 คำ)'],
+othername:['🏷️','เอ่ยชื่อผู้เล่นคนอื่น','แล้วเธออยากส่งไม้ต่อให้ใครเล่าต่อล่ะ',null,'มีชื่อของผู้เล่นคนอื่นในห้อง (ชื่อบอทนับแบบไม่มีคำว่า “บอท” ได้)']};
+
+/* ===== TRAP ENGINE (exact matching) ===== */
+const Trap={
+ norm(s){return String(s||'').toLowerCase().replace(/[\s\u200b\u00a0]+/g,'').replace(/[.,!?？！'"“”‘’…\-–—:;()\[\]{}~*]/g,'');},
+ analyze(text){const raw=String(text||'');let n='';const b=new Set([0]);if(SEG){for(const x of SEG.segment(raw)){const s=this.norm(x.segment);if(!s)continue;b.add(n.length);n+=s;b.add(n.length);}}else{n=this.norm(raw);for(let i=0;i<=n.length;i++)b.add(i);}return{n,b,raw};},
+ hasWord(a,w){const q=this.norm(w);if(!q)return false;let i=a.n.indexOf(q);while(i>=0){if(a.b.has(i)&&a.b.has(i+q.length))return true;i=a.n.indexOf(q,i+1);}return false;},
+ anyWord(a,list){for(const w of list)if(this.hasWord(a,w))return w;return null;},
+ match(card,e,ctx,a){if(!card||!e)return null;a=a||this.analyze(e.text);
+  if(card.ty==='W'||card.ty==='P')return this.hasWord(a,card.key)?card.key:null;
+  if(card.ty==='G'){if(e.gesture===card.key)return 'ท่าประกอบ: '+GEST[card.key][1];return GEST[card.key][2].find(m=>a.n.includes(this.norm(m)))||null;}
+  if(card.ty==='A')return ACT[card.key].test(a,e,ctx||{players:[]})||null;return null;}
+};
+const ACT_TEST={
+ english:a=>{const m=a.raw.match(/[A-Za-z]+/);return m?m[0]:null;},
+ question:a=>/[?？]/.test(a.raw)?'?':Trap.anyWord(a,QW),
+ exclaim:a=>/[!！]/.test(a.raw)?'!':null,
+ sing:a=>{const m=a.raw.match(/[♪♫]|🎵|🎶/u);if(m)return m[0];if(a.n.includes('ลาลา'))return 'ลาลา';return Trap.anyWord(a,['ร้องเพลง','ฮัมเพลง']);},
+ long:a=>{const n=wc(a.raw);return n>35?`เล่ายาว ${n} คำ`:null;},
+ short:a=>{const n=wc(a.raw);return n<=12?`เล่าสั้น ${n} คำ`:null;},
+ othername:(a,e,ctx)=>{for(const p of (ctx.players||[])){if(p.id===e.pid)continue;for(const nm of [p.name,p.name.replace(/^บอท/,'')]){const q=Trap.norm(nm);if(q.length>=2&&a.n.includes(q))return nm;}}return null;}
+};
+const ACT={};
+for(const [k,[icon,label,bait,list,desc]] of Object.entries(ACT_RAW))ACT[k]={icon,label,bait,list,desc:desc||('มีคำในรายการ เช่น '+(list||[]).slice(0,10).join(', ')),test:ACT_TEST[k]||(a=>Trap.anyWord(a,list))};
+const TRAPS=[];
+const addT=(ty,key,main,sub,icon,hint,text)=>TRAPS.push({id:'t'+(TRAPS.length+1),ty,key,main,sub,icon,hint,text});
+WORDS.forEach(([k,h])=>addT('W',k,`“${k}”`,'หลอกให้เพื่อนพูดคำนี้','💬',h,`พูดคำว่า “${k}”`));
+PHRASES.forEach(([k,h])=>addT('P',k,`“${k}”`,'ต้องพูดวลีนี้ครบเป๊ะ','📢',h,`พูดวลี “${k}”`));
+Object.entries(GEST).forEach(([k,g])=>addT('G',k,g[1],'หลอกให้เพื่อนทำท่านี้',g[0],g[3],`ทำท่า “${g[1]}”`));
+Object.entries(ACT).forEach(([k,a])=>addT('A',k,a.label,'หลอกให้เพื่อนทำสิ่งนี้',a.icon,a.bait,a.label));
+const TRAP=Object.fromEntries(TRAPS.map(t=>[t.id,t]));
+const findTrap=(ty,key)=>TRAPS.find(t=>t.ty===ty&&t.key===key);
+const TYN={W:'กับดักคำ',P:'กับดักวลีเป๊ะ',G:'กับดักท่าทาง',A:'กับดักการกระทำ'};
+const TYRULE={W:'ต้องพูดคำนี้ออกมาเป็นคำเต็ม ๆ ถ้าเป็นแค่ส่วนหนึ่งของคำอื่นไม่นับ (เช่น การ์ด “ดาว” ไม่นับคำว่า “ดาวน์โหลด”)',P:'ต้องพูดวลีนี้ครบทุกพยางค์ตามลำดับ วลีที่ความหมายคล้ายกันไม่นับ',G:'นับเมื่อผู้เล่าเลือก “ท่าที่ทำจริง” ตรงกับการ์ด หรือพิมพ์เสียงที่ระบุ (เช่น ฮ่าฮ่า = หัวเราะ) • ออนไลน์อ้างท่าจริงได้ แต่ผู้ถูกกล่าวหาต้องยืนยัน',A:'ต้องเข้าเงื่อนไขตามรายการที่การ์ดกำหนดไว้อย่างชัดเจนเท่านั้น'};
+
+const SP_RAW=[
+['พายุเวทมนตร์พลิกฉาก','🌪️','theme',null,0,'เปลี่ยนการ์ดธีมเรื่องเป็นใบใหม่ทันที','ผู้เล่าคนถัดไปต้องเชื่อมเรื่องเดิมเข้ากับธีมใหม่'],
+['กระจกสะท้อนกลับ','🪞','reverse',null,0,'กลับทิศทางการเล่าเรื่อง','ทิศเปลี่ยนทันที ตาต่อไปนับตามทิศใหม่'],
+['ฝุ่นนางฟ้านิทรา','✨','skip',null,0,'ผู้เล่าคนถัดไปหลับปุ๋ย','ข้ามตาผู้เล่าคนถัดไป 1 คน'],
+['คำต้องห้าม: “แล้ว”','🚫','forbid','แล้ว',3,'ห้ามใช้คำว่า “แล้ว” ใน 3 ท่อนเล่าถัดไป','ใครเผลอพูด ระบบให้จั่วการ์ดกับดักเพิ่ม 1 ใบทันที'],
+['คำต้องห้าม: “ก็”','🚫','forbid','ก็',3,'ห้ามใช้คำว่า “ก็” ใน 3 ท่อนเล่าถัดไป','ใครเผลอพูด จั่วเพิ่ม 1 ใบทันที'],
+['คำต้องห้าม: “เขา”','🚫','forbid','เขา',3,'ห้ามใช้คำว่า “เขา” ใน 3 ท่อนเล่าถัดไป','ใครเผลอพูด จั่วเพิ่ม 1 ใบทันที'],
+['คำต้องห้าม: “มาก”','🚫','forbid','มาก',3,'ห้ามใช้คำว่า “มาก” ใน 3 ท่อนเล่าถัดไป','ใครเผลอพูด จั่วเพิ่ม 1 ใบทันที'],
+['แขกไม่ได้รับเชิญ','🚪','char',null,0,'ตัวละครสุ่ม 1 ตัวบุกเข้ามาในเรื่อง','ผู้เล่าคนถัดไปต้องเอ่ยชื่อตัวละครนั้นในท่อนของตัวเอง ไม่งั้นส่งไม่ได้'],
+['เสียงราชินีผู้สง่างาม','👑','end','เพคะ',0,'ผู้เล่าคนถัดไปต้องพูดอย่างผู้ดีชาววัง','ท่อนเล่าต้องจบด้วยคำว่า “เพคะ”'],
+['เสียงโจรสลัดทะเลลึก','🏴‍☠️','start','โย่โฮ่',0,'ผู้เล่าคนถัดไปกลายเป็นโจรสลัด','ท่อนเล่าต้องขึ้นต้นด้วย “โย่โฮ่”'],
+['เสียงยักษ์ใหญ่','👹','start','ฮึ่ม',0,'ผู้เล่าคนถัดไปกลายเป็นยักษ์เสียงทุ้ม','ท่อนเล่าต้องขึ้นต้นด้วย “ฮึ่ม”'],
+['ทันใดนั้นเอง!','⚡','include','ทันใดนั้น',0,'เรื่องต้องหักมุมกะทันหัน','ท่อนเล่าถัดไปต้องมีคำว่า “ทันใดนั้น”'],
+['เสียงกระซิบลึกลับ','🤫','include','อย่างลึกลับ',0,'บรรยากาศกลายเป็นเรื่องลึกลับ','ท่อนเล่าถัดไปต้องมีวลี “อย่างลึกลับ”'],
+['มหากาพย์ยืดยาว','📜','min',25,0,'ผู้เล่าคนถัดไปต้องเล่าแบบมหากาพย์','ท่อนเล่าถัดไปต้องยาวอย่างน้อย 25 คำ'],
+['โล่แก้ววิเศษ','🛡️','shield',null,0,'ผู้เล่าคนถัดไปได้รับโล่คุ้มกัน','ท่อนเล่าถัดไปของเขาจะไม่โดนกับดักใด ๆ (การประกาศจับไม่มีผลและไม่มีโทษ)'],
+['ผ้าคลุมล่องหน','👻','shield',null,0,'ผู้เล่าคนถัดไปหายตัวจากกับดัก','ท่อนเล่าถัดไปของเขาจะไม่โดนกับดักใด ๆ'],
+['ดาวตกนำโชค','🌠','bonus',20,0,'โอกาสทองของผู้เล่าคนถัดไป','ถ้าเล่าได้อย่างน้อย 20 คำ จะได้ทิ้งการ์ดกับดักแบบสุ่ม 1 ใบ'],
+['คำขอจากตะเกียงวิเศษ','🪔','bonus',30,0,'โอกาสทองสำหรับนักเล่าน้ำไหลไฟดับ','ถ้าเล่าได้อย่างน้อย 30 คำ จะได้ทิ้งการ์ดกับดักแบบสุ่ม 1 ใบ'],
+['กับดักสองชั้น','🕸️','double',null,0,'กับดักครั้งถัดไปแรงเป็นสองเท่า','กับดักที่สำเร็จครั้งถัดไป ผู้โดนจับต้องจั่ว 2 ใบแทน 1 ใบ'],
+['คำสาปทวีคูณ','🔮','double',null,0,'คำสาปทำให้บทลงโทษหนักขึ้น','กับดักที่สำเร็จครั้งถัดไป ผู้โดนจับต้องจั่ว 2 ใบ'],
+['เวทย้อนเวลา','⏳','reverse',null,0,'เวลาไหลย้อนกลับ','กลับทิศทางการเล่าเรื่องทันที']];
+const SPECIALS=SP_RAW.map(([name,icon,kind,val,turns,effect,resolve],i)=>({id:'sp'+(i+1),name,icon,kind,val,turns,effect,resolve}));
+const SP=Object.fromEntries(SPECIALS.map(s=>[s.id,s]));
+const BOTNAMES=['บอทมะปราง','บอทปุยฝ้าย','บอทน้ำหวาน','บอทกระดิ่ง','บอทลูกแก้ว','บอทเมฆา','บอทใบเตย','บอทพิกุล','บอทจันทร์เจ้า'];
+const MINW=10;
+function ruleText(r){if(!r)return '';if(r.kind==='start')return `ต้องขึ้นต้นด้วย “${r.val}”`;if(r.kind==='end')return `ต้องจบด้วย “${r.val}”`;if(r.kind==='include')return r.ch?`ต้องพา “${r.val}” เข้ามาในเรื่อง (เอ่ยชื่อ)`:`ต้องมีคำว่า “${r.val}”`;if(r.kind==='min')return `ต้องเล่าอย่างน้อย ${r.val} คำ`;return '';}
+function ruleErr(r,text,n){const a=Trap.norm(text),v=Trap.norm(r.val);if(r.kind==='start'&&!a.startsWith(v))return `ท่อนนี้ต้องขึ้นต้นด้วย “${r.val}”`;if(r.kind==='end'&&!a.endsWith(v))return `ท่อนนี้ต้องจบด้วย “${r.val}”`;if(r.kind==='include'&&!a.includes(v))return r.ch?`ต้องเอ่ยชื่อ “${r.val}” ในท่อนนี้`:`ท่อนนี้ต้องมีคำว่า “${r.val}”`;if(r.kind==='min'&&n<r.val)return `ท่อนนี้ต้องยาวอย่างน้อย ${r.val} คำ (ตอนนี้ ${n} คำ)`;return null;}
+
+/* ===== STORY STATE ===== */
+const Story={
+ init(s){const t=TH[s.theme];s.ctx={place:t.place,cast:t.cast.map(id=>CH[id].name),objs:t.objs.slice(),last:null,lastBy:null};},
+ retheme(s){const t=TH[s.theme];s.ctx.place=t.place;s.ctx.cast=[...new Set(t.cast.map(id=>CH[id].name).concat(s.ctx.cast))].slice(0,8);s.ctx.objs=t.objs.concat(s.ctx.objs).slice(0,6);},
+ update(s,e){const a=Trap.analyze(e.text);let last=null,pos=-1;
+  for(const ch of CHARS){const i=a.n.lastIndexOf(Trap.norm(ch.name));if(i>pos){pos=i;last=ch.name;}if(i>=0&&!s.ctx.cast.includes(ch.name))s.ctx.cast.unshift(ch.name);}
+  s.ctx.cast=s.ctx.cast.slice(0,8);
+  for(const o of s.ctx.objs){const i=a.n.lastIndexOf(Trap.norm(o));if(i>pos){pos=i;last=o;}}
+  if(last){s.ctx.last=last;s.ctx.lastBy=e.pid;}}
+};
+
+/* ===== GAME RULES (host-authoritative) ===== */
+function makeState(o){return{v:3,mode:o.mode,rules:o.rules||'standard',diff:o.diff||'normal',code:o.code||'',hostId:'h',phase:'lobby',
+ players:o.players.map(p=>({id:p.id,name:p.name,charId:null,isBot:!!p.isBot,hand:[],ready:false,connected:true,caught:0,hits:0,falses:0,words:0,token:p.token||null})),
+ deck:[],disc:[],themeDeck:shuffle(THEMES.map(t=>t.id)),theme:null,themeOpts:[],spDeck:[],turn:0,dir:1,turnCount:0,story:[],cno:0,fxs:0,fx:[],
+ eff:{forbid:null,rule:null,shield:null,bonus:null,double:false},resolved:{},pending:[],winner:null,specialEvery:3,ctx:null,ai:{}};}
+const Rules={
+ P(s,id){return s.players.find(p=>p.id===id);},
+ idx(s,id){return s.players.findIndex(p=>p.id===id);},
+ nx(s,i,k=1){const n=s.players.length;return(((i+s.dir*k)%n)+n)%n;},
+ fx(s,o){o.seq=++s.fxs;s.fx.push(o);if(s.fx.length>25)s.fx.shift();},
+ sys(s,text){s.story.push({id:'e'+(++s.cno),kind:'sys',text});if(s.story.length>400)s.story.splice(0,s.story.length-400);},
+ draw(s,p,n){let got=0;for(let i=0;i<n;i++){if(!s.deck.length){s.deck=shuffle(s.disc);s.disc=[];}if(!s.deck.length)break;p.hand.push(s.deck.pop());got++;}return got;},
+ opts(s){if(s.themeDeck.length<3)s.themeDeck=shuffle(THEMES.map(t=>t.id));return s.themeDeck.splice(0,3);},
+ tells(s){return s.story.filter(e=>e.kind==='tell');},
+ claimable(s,e){return this.tells(s).slice(-2).includes(e);},
+ deal(s){s.deck=shuffle(TRAPS.map(t=>t.id));s.disc=[];for(const p of s.players){p.hand=[];p.ready=!!p.isBot;p.caught=0;p.hits=0;p.falses=0;p.words=0;}
+  for(let r=0;r<3;r++)for(const p of s.players)this.draw(s,p,1);
+  s.spDeck=shuffle(SPECIALS.map(x=>x.id));s.eff={forbid:null,rule:null,shield:null,bonus:null,double:false};s.story=[];s.turnCount=0;s.resolved={};s.pending=[];s.dir=1;s.winner=null;s.ai={};
+  Story.init(s);s.phase='reveal';this.maybeBegin(s);},
+ maybeBegin(s){if(s.phase==='reveal'&&s.players.every(p=>p.ready||!p.connected))this.begin(s);},
+ begin(s){s.phase='play';s.turn=rnd(s.players.length);const t=TH[s.theme];this.sys(s,`📖 เปิดฉาก: “${t.title}” ณ ${t.place}`);this.sys(s,`🎲 ผู้เริ่มเล่าคือ ${s.players[s.turn].name} — เล่าวนตามเข็มนาฬิกา`);this.fx(s,{type:'begin'});},
+ finish(s,pid){if(s.winner)return;s.winner=pid;s.phase='over';s.pending=[];this.sys(s,`🏆 ${this.P(s,pid).name} ทิ้งการ์ดใบสุดท้ายได้สำเร็จ!`);this.fx(s,{type:'win',pid});},
+ act(s,pid,m){const p=this.P(s,pid);if(!p)return 'ไม่พบผู้เล่น';if(!m||typeof m.t!=='string')return 'คำสั่งไม่ถูกต้อง';const f=this['a_'+m.t];if(typeof f!=='function')return 'คำสั่งไม่ถูกต้อง';return f.call(this,s,p,m,pid===s.hostId)||null;},
+ a_setRules(s,p,m,h){if(!h||s.phase!=='lobby')return 'เฉพาะโฮสต์ในล็อบบี้';s.rules=m.v==='chaos'?'chaos':'standard';},
+ a_start(s,p,m,h){if(!h||s.phase!=='lobby')return 'เฉพาะโฮสต์เท่านั้น';if(s.players.length<3)return 'ต้องมีผู้เล่นอย่างน้อย 3 คน';s.phase='char';},
+ a_char(s,p,m){if(s.phase!=='char')return 'ตอนนี้เลือกตัวละครไม่ได้';if(!CH[m.id])return 'ไม่พบตัวละคร';if(s.players.some(x=>x!==p&&x.charId===m.id))return 'ตัวละครนี้มีคนเลือกแล้ว';p.charId=m.id;},
+ a_charDone(s,p,m,h){if(!h||s.phase!=='char')return 'เฉพาะโฮสต์เท่านั้น';const free=shuffle(CHARS.map(c=>c.id).filter(id=>!s.players.some(x=>x.charId===id)));for(const x of s.players)if(!x.charId)x.charId=free.pop();s.phase='theme';s.themeOpts=this.opts(s);},
+ a_reroll(s,p,m,h){if(!h||s.phase!=='theme')return 'เฉพาะโฮสต์เท่านั้น';s.themeOpts=this.opts(s);},
+ a_theme(s,p,m,h){if(!h||s.phase!=='theme')return 'เฉพาะโฮสต์เท่านั้น';const id=m.id==='random'?pick(s.themeOpts):m.id;if(!s.themeOpts.includes(id))return 'ธีมไม่ถูกต้อง';s.theme=id;this.deal(s);},
+ a_ready(s,p){if(s.phase!=='reveal')return;p.ready=true;this.maybeBegin(s);},
+ a_submit(s,p,m){
+  if(s.phase!=='play')return 'เกมยังไม่เริ่ม';
+  if(s.players[s.turn].id!==p.id)return 'ยังไม่ถึงตาของคุณ';
+  const text=String(m.text||'').replace(/\s+/g,' ').trim().slice(0,700);
+  const n=wc(text);if(n<MINW)return `ต้องเล่าอย่างน้อย ${MINW} คำ (ตอนนี้ ${n} คำ)`;
+  const r=s.eff.rule;if(r&&r.pid===p.id){const er=ruleErr(r,text,n);if(er)return er;s.eff.rule=null;}
+  const e={id:'e'+(++s.cno),kind:'tell',pid:p.id,text,gesture:GEST[m.gesture]?m.gesture:null,n,no:s.turnCount+1,hits:[]};
+  if(s.eff.shield&&s.eff.shield.pid===p.id){e.shield=true;s.eff.shield=null;}
+  s.story.push(e);p.words+=n;Story.update(s,e);s.turnCount++;
+  this.fx(s,{type:'tell',pid:p.id,eid:e.id});
+  const fb=s.eff.forbid;
+  if(fb){if(!e.shield&&Trap.hasWord(Trap.analyze(text),fb.word)){const k=this.draw(s,p,1);e.hits.push(fb.word);this.sys(s,`🚫 ${p.name} เผลอพูดคำต้องห้าม “${fb.word}” จั่วเพิ่ม ${k} ใบ`);this.fx(s,{type:'forbid',pid:p.id,word:fb.word});}
+   if(--fb.left<=0){s.eff.forbid=null;this.sys(s,`✅ คำต้องห้าม “${fb.word}” หมดฤทธิ์แล้ว`);}}
+  const bo=s.eff.bonus;
+  if(bo&&bo.pid===p.id){s.eff.bonus=null;if(n>=bo.val&&p.hand.length){s.disc.push(p.hand.splice(rnd(p.hand.length),1)[0]);this.sys(s,`🌠 ${p.name} เล่ายาว ${n} คำ รับโบนัสทิ้งการ์ด 1 ใบ!`);this.fx(s,{type:'bonus',pid:p.id});if(!p.hand.length){this.finish(s,p.id);return;}}else this.sys(s,`💨 ${p.name} เล่าไม่ถึง ${bo.val} คำ พลาดโบนัส`);}
+  s.turn=this.nx(s,this.idx(s,p.id));
+  if(s.rules==='chaos'&&s.turnCount%s.specialEvery===0)this.special(s,p);
+ },
+ special(s,teller){if(!s.spDeck.length)s.spDeck=shuffle(SPECIALS.map(x=>x.id));const sp=SP[s.spDeck.pop()];const ti=this.idx(s,teller.id);let note='';
+  switch(sp.kind){
+  case 'theme':{let id;do{if(!s.themeDeck.length)s.themeDeck=shuffle(THEMES.map(t=>t.id));id=s.themeDeck.pop();}while(id===s.theme);s.theme=id;Story.retheme(s);note=`ธีมใหม่: ${TH[id].icon} ${TH[id].title}`;break;}
+  case 'reverse':s.dir*=-1;s.turn=this.nx(s,ti);note=`ทิศการเล่ากลับด้าน คนถัดไปคือ ${s.players[s.turn].name}`;break;
+  case 'skip':{const sk=s.players[s.turn];s.turn=this.nx(s,s.turn);note=`${sk.name} หลับปุ๋ย ถูกข้ามตา คนถัดไปคือ ${s.players[s.turn].name}`;break;}
+  case 'forbid':s.eff.forbid={word:sp.val,left:sp.turns};note=`ห้ามพูด “${sp.val}” ใน ${sp.turns} ท่อนถัดไป`;break;
+  case 'double':s.eff.double=true;note='กับดักที่สำเร็จครั้งถัดไป ผู้โดนจับจั่ว 2 ใบ';break;
+  default:{const tg=s.players[s.turn];
+   if(sp.kind==='char'){const pool=CHARS.filter(c=>!s.ctx.cast.includes(c.name));const c=pick(pool.length?pool:CHARS);s.ctx.cast.unshift(c.name);s.eff.rule={kind:'include',val:c.name,pid:tg.id,ch:true};note=`มีผลกับ ${tg.name} — ${ruleText(s.eff.rule)}`;}
+   else if(sp.kind==='shield'){s.eff.shield={pid:tg.id};note=`${tg.name} ได้รับโล่ในท่อนถัดไป`;}
+   else if(sp.kind==='bonus'){s.eff.bonus={pid:tg.id,val:sp.val};note=`${tg.name} ต้องเล่าให้ได้ ≥${sp.val} คำ เพื่อทิ้งการ์ด 1 ใบ`;}
+   else{s.eff.rule={kind:sp.kind,val:sp.val,pid:tg.id};note=`มีผลกับ ${tg.name} — ${ruleText(s.eff.rule)}`;}}}
+  this.sys(s,`${sp.icon} การ์ดพิเศษ “${sp.name}” — ${note}`);this.fx(s,{type:'special',sp:sp.id,note});},
+ a_claim(s,p,m){
+  if(s.phase!=='play')return 'ตอนนี้ประกาศกับดักไม่ได้';
+  const card=TRAP[m.card];if(!card||!p.hand.includes(m.card))return 'คุณไม่มีการ์ดใบนี้ในมือ';
+  const e=s.story.find(x=>x.id===m.eid&&x.kind==='tell');if(!e)return 'ไม่พบท่อนเล่าที่อ้างถึง';
+  if(e.pid===p.id)return 'จับกับดักตัวเองไม่ได้';
+  if(!this.claimable(s,e))return 'เลยจังหวะแล้ว จับได้เฉพาะ 2 ท่อนล่าสุด';
+  const key=e.id+':'+m.card;if(s.resolved[key])return 'การ์ดใบนี้ตัดสินกับท่อนนี้ไปแล้ว';
+  if(s.pending.some(v=>v.card===m.card))return 'การ์ดใบนี้กำลังรอการยืนยัน';
+  const t=this.P(s,e.pid);if(!t)return 'ไม่พบผู้เล่าท่อนนี้';s.resolved[key]=1;
+  if(e.shield){this.sys(s,`🛡️ ${t.name} มีโล่คุ้มกัน กับดักของ ${p.name} ไม่มีผล`);this.fx(s,{type:'shielded',by:p.id,tgt:t.id});return;}
+  const hit=Trap.match(card,e,{players:s.players});
+  if(hit)return this.success(s,p,t,card,e,hit);
+  if(card.ty==='G'&&!t.isBot&&s.mode==='online'){const v={id:'v'+(++s.cno),by:p.id,tgt:t.id,eid:e.id,card:card.id};s.pending.push(v);this.sys(s,`🤔 ${p.name} อ้างว่า ${t.name} ${card.text} — รอ ${t.name} ยืนยัน`);this.fx(s,Object.assign({type:'verify',text:e.text},v));return;}
+  this.fail(s,p,t,card,e);},
+ success(s,p,t,card,e,hit){const i=p.hand.indexOf(card.id);if(i<0)return;p.hand.splice(i,1);s.disc.push(card.id);const n=s.eff.double?2:1;s.eff.double=false;const k=this.draw(s,t,n);t.caught++;p.hits++;if(e.hits&&typeof hit==='string')e.hits.push(hit);
+  this.sys(s,`🪤 ${p.name} จับ ${t.name} ได้! (${card.text}) — ${t.name} จั่ว ${k} ใบ`);
+  this.fx(s,{type:'trap',by:p.id,tgt:t.id,card:card.id,eid:e.id,text:e.text,hit,n:k,left:p.hand.length});
+  if(!p.hand.length)this.finish(s,p.id);},
+ fail(s,p,t,card,e,why){const k=this.draw(s,p,1);p.falses++;this.sys(s,`❌ ${p.name} ประกาศจับ ${t.name} ผิด (${card.text}) — โดนจั่ว ${k} ใบ`);this.fx(s,{type:'fail',by:p.id,tgt:t.id,card:card.id,eid:e.id,text:e.text,why:why||'ไม่พบเงื่อนไขของการ์ดในท่อนนี้'});},
+ a_verify(s,p,m,h){const v=s.pending.find(x=>x.id===m.id);if(!v)return 'คำขอนี้ถูกตัดสินไปแล้ว';if(p.id!==v.tgt&&!(h&&p.id!==v.by))return 'เฉพาะผู้ถูกกล่าวหาหรือโฮสต์เท่านั้น';s.pending=s.pending.filter(x=>x!==v);if(s.phase!=='play')return;
+  const by=this.P(s,v.by),t=this.P(s,v.tgt),card=TRAP[v.card],e=s.story.find(x=>x.id===v.eid)||{text:'',hits:[]};if(!by||!t)return;
+  if(m.yes)this.success(s,by,t,card,e,'ยืนยันว่าทำท่า “'+GEST[card.key][1]+'” จริง');else this.fail(s,by,t,card,e,t.name+' ยืนยันว่าไม่ได้ทำท่านี้');},
+ a_selfDraw(s,p){if(s.phase!=='play')return 'ตอนนี้จั่วไม่ได้';const k=this.draw(s,p,1);this.sys(s,`🙋 ${p.name} ยอมรับโทษเอง จั่วเพิ่ม ${k} ใบ`);this.fx(s,{type:'self',pid:p.id});},
+ a_skipTurn(s,p,m,h){if(!h||s.phase!=='play')return 'เฉพาะโฮสต์เท่านั้น';const c=s.players[s.turn];if(c.connected&&!c.isBot)return 'ผู้เล่นนี้ยังออนไลน์อยู่';this.sys(s,`⏭️ ข้ามตาของ ${c.name}`);s.turn=this.nx(s,s.turn);},
+ a_again(s,p,m,h){if(!h||s.phase!=='over')return 'เฉพาะโฮสต์เท่านั้น';s.phase='theme';s.winner=null;s.themeOpts=this.opts(s);for(const x of s.players){x.hand=[];x.ready=false;}}
+};
+function view(s,pid){const v=JSON.parse(JSON.stringify(s));delete v.deck;delete v.disc;delete v.themeDeck;delete v.spDeck;delete v.ai;v.deckN=s.deck.length;for(const p of v.players){p.n=p.hand.length;if(p.id!==pid&&s.phase!=='over')p.hand=null;delete p.token;}return v;}
+
+/* ===== AI STORYTELLING ENGINE ===== */
+const DIFF={easy:{notice:.45,cd:[2500,5000],think:3400,bait:.5,slip:.7},normal:{notice:.75,cd:[1500,3500],think:2800,bait:.8,slip:.5},hard:{notice:.95,cd:[700,1800],think:2300,bait:1,slip:.3}};
+const AIT={open:['ต่อจากเรื่อง{o}เมื่อครู่ {m}รีบวิ่งเข้ามาใน{p}ด้วยสีหน้าจริงจังสุด ๆ','พอได้ยินเรื่อง{o} {m}หยุดทุกอย่างทันทีแล้วหันไปมองรอบ{p}อย่างระแวง','ระหว่างที่ทุกคนยังวุ่นอยู่กับ{o} {m}แอบย่องไปสำรวจมุมมืดของ{p}คนเดียว','{m}ไม่ยอมปล่อยให้เรื่อง{o}จบง่าย ๆ จึงตัดสินใจลงมือจัดการด้วยตัวเอง','เรื่อง{o}ทำให้{c}กังวลจนเดินวนไปวนมาอยู่กลาง{p}ไม่หยุดเลย','{c}ยืนขึ้นกลาง{p}แล้วประกาศว่าต้องมีคนรับผิดชอบเรื่อง{o}ให้ได้','ทันทีที่{m}มาถึง{p} ทุกคนรุมเล่าเรื่อง{o}ให้ฟังพร้อมกันจนฟังไม่ทัน'],
+ ev:['จากนั้น{c}หยิบ{q}ขึ้นมาส่องดูใกล้ ๆ และพบรอยประหลาดซ่อนอยู่ข้างใต้','ทันทีที่{c}แตะ{q} ไฟทั้งห้องกะพริบเป็นจังหวะเหมือนมีใครส่งสัญญาณลับ','{c}เสนอแผนพิสดารว่าจะใช้{q}ล่อให้ตัวการตัวจริงโผล่ออกมาเอง','แต่{c}ดันทำ{q}หล่นกลิ้งไปใต้โต๊ะจนทุกคนต้องคลานตามหากันวุ่นวาย','ไม่มีใครรู้เลยว่า{c}แอบเอา{q}ไปซ่อนไว้ในกระเป๋าตั้งแต่เมื่อไร','{c}กับ{d}เริ่มเถียงกันเสียงดังว่าใครควรได้ครอบครอง{q}ก่อนกัน','{c}สาบานว่าจะเอา{q}กลับไปคืนที่เดิมให้ได้ก่อนพระอาทิตย์ตกดิน','{d}เพิ่งสังเกตว่า{q}ส่งเสียงฮัมเบา ๆ ทุกครั้งที่มีคนโกหก']};
+const AI={
+ cname(p){return p&&p.charId&&CH[p.charId]?CH[p.charId].name:(p?p.name:'');},
+ gen(s,b){const d=DIFF[s.diff],ctx=s.ctx,me=this.cname(b);const others=ctx.cast.filter(x=>x!==me);const c=pick(others.length?others:[me]);
+  const o2=others.filter(x=>x!==c);const dd=pick(o2.length?o2:CHARS.map(x=>x.name).filter(x=>x!==c&&x!==me));
+  const o=ctx.last&&ctx.lastBy!==b.id?ctx.last:pick(ctx.objs);const V0={m:me,c,d:dd,o,q:pick(ctx.objs),p:ctx.place};
+  const prev=Rules.tells(s).slice(-1)[0];const parts=[];let g=null;
+  let op=fill(pick(AIT.open),V0);if(prev&&prev.pid!==b.id&&Math.random()<.5)op=`หลังจากฟังที่${this.cname(Rules.P(s,prev.pid))}เล่า `+op;
+  parts.push(op);
+  const human=s.players.find(p=>!p.isBot&&p.id!==b.id);let tgt=s.players[Rules.nx(s,Rules.idx(s,b.id))];if(human&&(s.diff==='hard'||Math.random()<.5))tgt=human;
+  const bait=Math.random()<d.bait?this.bait(s,b,this.cname(tgt)):null;
+  parts.push(bait||fill(pick(AIT.ev),V0));
+  if(Math.random()<d.slip){const sl=this.slip(s,b,me);if(sl){if(sl.g)g=sl.g;if(sl.t)parts.push(sl.t);if(sl.end)parts[parts.length-1]+=sl.end;}}
+  let text=parts.join(' ');
+  const r=s.eff.rule&&s.eff.rule.pid===b.id?s.eff.rule:null;
+  const need=Math.max(MINW+2,s.eff.bonus&&s.eff.bonus.pid===b.id?s.eff.bonus.val+2:0,r&&r.kind==='min'?r.val+1:0);
+  let guard=0;while(wc(text)<need&&guard++<8)text+=' '+fill(pick(AIT.ev),Object.assign({},V0,{c:pick(ctx.cast),q:pick(ctx.objs)}));
+  if(s.eff.forbid&&s.diff!=='easy')text=dropWord(text,s.eff.forbid.word);
+  if(r){if(r.kind==='start')text=r.val+' '+text;else if(r.kind==='end')text=text.replace(/[\s!?.]*$/,'')+' '+r.val;else if(r.kind==='include'&&!Trap.norm(text).includes(Trap.norm(r.val)))text=r.ch?text+` จู่ ๆ ${r.val}ก็เดินเข้ามาร่วมวงด้วยท่าทีมั่นใจ`:(r.val.startsWith('อย่าง')?text+' ทุกอย่างเงียบลง'+r.val:r.val+' '+text);}
+  return{text:text.replace(/\s+/g,' ').trim(),g};},
+ bait(s,b,nn){const mem=s.ai[b.id]=s.ai[b.id]||[];const cands=b.hand.map(id=>TRAP[id]).filter(c=>!(c.ty==='A'&&c.key==='short'));if(!cands.length)return null;const fresh=cands.filter(c=>!mem.includes(c.id));const c=pick(fresh.length?fresh:cands);mem.push(c.id);if(mem.length>6)mem.shift();const me=this.cname(b);const hard=s.diff==='hard';
+  if(c.ty==='W')return hard?`${me}ยิ้มกริ่มแล้วโยนปริศนาให้${nn}ว่า “${c.hint} ใครตอบถูกจะได้รางวัล”`:`${me}หันไปถาม${nn}ว่า “ทายซิ ${c.hint} เรียกว่าอะไรนะ”`;
+  return hard?`${me}กระซิบบอก${nn}ว่า “${c.hint}”`:`${me}หันไปพูดกับ${nn}ว่า “${c.hint}”`;},
+ slip(s,b,me){for(let i=0;i<6;i++){const c=pick(TRAPS);if(b.hand.includes(c.id))continue;const x=c.key;
+  if(c.ty==='W')return{t:pick([`ระหว่างนั้น${me}เผลอพึมพำถึง${x}ขึ้นมาเฉย ๆ`,`${me}บอกว่านึกถึง${x}อยู่ตลอดทาง`])};
+  if(c.ty==='P')return{t:`${me}รีบตอบทันทีว่า “${x}”`};
+  if(c.ty==='G')return{g:x,t:`(${me}${GEST[x][1]}ไปด้วย)`};
+  const mp={food:`${me}หยิบ${pick(FOOD)}ขึ้นมากินหน้าตาเฉย`,color:`ชุดของ${me}เปลี่ยนเป็นสี${pick(COLORS)}ทันที`,animal:`มี${pick(ANIMALS)}ตัวหนึ่งวิ่งตัดหน้าไป`,body:`${me}เผลอเอา${pick(BODY)}ไปชนประตู`,weather:`ข้างนอกเริ่มมี${pick(WEATHER)}`,time:`ตอนนั้นใกล้${pick(TIMEW)}เต็มที`,family:`${me}คิดถึง${pick(FAMILY)}ที่บ้านขึ้นมา`,villain:`${pick(VILLAINS)}โผล่หน้ามาที่หน้าต่างแวบหนึ่ง`,sfx:`เสียง${pick(SFX)}ดังขึ้นจากข้างนอก`,english:`${me}ร่ายคาถาว่า Abracadabra`,sing:`${me}ฮัมเพลงลาลาเบา ๆ`};
+  if(mp[x])return{t:mp[x]};if(x==='polite')return{end:' ครับ'};if(x==='question')return{end:' จริงไหม?'};if(x==='exclaim')return{end:'!'};
+  if(x==='othername'){const o=s.players.filter(p=>p.id!==b.id);return{t:`${me}แอบนึกถึง${pick(o).name.replace(/^บอท/,'')}ขึ้นมา`};}}
+  return null;}
+};
+const Bots={tt:null,seen:new Set(),
+ reset(){clearTimeout(this.tt);this.tt=null;this.seen.clear();},
+ tick(){const s=S;if(!s||s.mode!=='solo'||s.phase!=='play'||ROLE!=='solo')return;const d=DIFF[s.diff];
+  for(const e of Rules.tells(s).slice(-2))for(const b of s.players){if(!b.isBot||b.id===e.pid||e.shield)continue;for(const c of b.hand){const k=e.id+':'+c+':'+b.id;if(this.seen.has(k)||s.resolved[e.id+':'+c])continue;this.seen.add(k);if(!Trap.match(TRAP[c],e,{players:s.players}))continue;if(Math.random()>d.notice)continue;setTimeout(()=>this.claim(b.id,e.id,c),d.cd[0]+Math.random()*(d.cd[1]-d.cd[0]));}}
+  const cur=s.players[s.turn];if(cur.isBot&&!this.tt){const tc=s.turnCount;this.tt=setTimeout(()=>this.turn(cur.id,tc),d.think+Math.random()*1800);}},
+ claim(bid,eid,cid){if(!S||S.phase!=='play'||ROLE!=='solo')return;const err=Rules.act(S,bid,{t:'claim',eid,card:cid});if(!err)commit();},
+ turn(bid,tc){this.tt=null;const s=S;if(!s||ROLE!=='solo'||s.phase!=='play')return;if(s.turnCount!==tc||s.players[s.turn].id!==bid){this.tick();return;}
+  if($('#ov').classList.contains('on')){this.tt=setTimeout(()=>this.turn(bid,tc),1200);return;}
+  const b=Rules.P(s,bid);let err='x';for(let i=0;i<4&&err;i++){const o=AI.gen(s,b);err=Rules.act(s,bid,{t:'submit',text:o.text,gesture:o.g});}
+  if(err)Rules.act(s,'h',{t:'skipTurn'});commit();}
+};
+
+/* ===== AUDIO (synthesized) ===== */
+const Snd={ctx:null,timer:null,cfg:Object.assign({mu:true,sx:true,mv:.35,sv:.7},Store.get('dsc_audio')||{}),
+ init(){if(this.ctx){if(this.ctx.state==='suspended')this.ctx.resume().catch(()=>{});return;}try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;this.ctx=new C();this.mg=this.ctx.createGain();this.sg=this.ctx.createGain();this.mg.connect(this.ctx.destination);this.sg.connect(this.ctx.destination);this.apply();if(this.cfg.mu)this.startMusic();}catch(e){this.ctx=null;}},
+ apply(){if(!this.ctx)return;this.mg.gain.value=this.cfg.mu?this.cfg.mv:0;this.sg.gain.value=this.cfg.sx?this.cfg.sv:0;},
+ save(){Store.set('dsc_audio',this.cfg);this.apply();if(this.cfg.mu)this.startMusic();else this.stopMusic();},
+ note(f,t,d,type,v,dest){const c=this.ctx;const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v||.2,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(dest||this.sg);o.start(t);o.stop(t+d+0.05);return o;},
+ play(n){if(!this.ctx||!this.cfg.sx)return;try{const t=this.ctx.currentTime;const N=(a,ty,v)=>a.forEach(([f,dt,d])=>this.note(f,t+dt,d,ty,v));
+  if(n==='card')N([[660,0,.08],[990,.05,.1]],'triangle',.18);
+  else if(n==='trap')N([[523,0,.15],[659,.1,.15],[784,.2,.15],[1047,.3,.4]],'triangle',.22);
+  else if(n==='penalty'){const o=this.note(392,t,.9,'sawtooth',.1);o.frequency.exponentialRampToValueAtTime(160,t+.9);N([[370,0,.22],[349,.25,.22],[330,.5,.45]],'square',.05);}
+  else if(n==='magic'){for(let i=0;i<8;i++)this.note(800+i*170,t+i*.05,.25,'sine',.09);}
+  else if(n==='chime')N([[784,0,.3],[1175,.12,.5]],'sine',.18);
+  else if(n==='win')N([[523,0,.2],[523,.15,.2],[523,.3,.2],[659,.45,.5],[587,.95,.2],[659,1.1,.2],[784,1.25,1]],'triangle',.25);
+ }catch(e){}},
+ startMusic(){if(!this.ctx||this.timer||!this.cfg.mu)return;const P=[[262,330,392],[220,262,330],[175,220,262],[196,247,294],[262,330,392],[220,262,330],[147,175,220],[196,247,294]];const M=[[784,659,784],[880,784,659],[698,659,587],[587,659,784],[1047,988,880],[784,659,523],[587,659,698],[784,0,0]];let st=0;const sp=.21;this.nt=this.ctx.currentTime+.1;
+  this.timer=setInterval(()=>{try{if(!this.ctx)return;if(this.nt<this.ctx.currentTime)this.nt=this.ctx.currentTime+.05;while(this.nt<this.ctx.currentTime+.6){const bar=Math.floor(st/6)%8,b=st%6,ch=P[bar];this.note([ch[0]/2,ch[1],ch[2],ch[1]*2,ch[2],ch[1]][b],this.nt,sp*1.6,'triangle',.07,this.mg);if(b%2===0){const f=M[bar][b/2];if(f)this.note(f,this.nt,sp*1.9,'sine',.09,this.mg);}this.nt+=sp;st++;}}catch(e){}},200);},
+ stopMusic(){clearInterval(this.timer);this.timer=null;}
+};
+
+/* ===== VOICE INPUT (manual only) ===== */
+const Voice={r:null,on:false,
+ toggle(){if(this.on){this.stop();return;}const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('เบราว์เซอร์นี้ไม่รองรับการพูดเป็นข้อความ — พิมพ์แทนได้เลย','err');return;}const tx=$('#gTx');if(!tx||tx.disabled){toast('ใช้ไมค์ได้เมื่อถึงตาของคุณ','err');return;}
+  try{const r=new SR();r.lang='th-TH';r.interimResults=true;r.continuous=true;const base=tx.value?tx.value.trim()+' ':'';
+   r.onresult=e=>{let s='';for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;const t=$('#gTx');if(t){t.value=base+s;UI.draft=t.value;updWc();}};
+   r.onerror=e=>{toast(e.error==='not-allowed'||e.error==='service-not-allowed'?'ไม่ได้รับอนุญาตให้ใช้ไมโครโฟน — พิมพ์แทนได้เลย':'ไมโครโฟนมีปัญหา: '+e.error,'err');};
+   r.onend=()=>{this.on=false;this.r=null;this.ui();};
+   r.start();this.r=r;this.on=true;this.ui();toast('🎙️ กำลังฟังเสียง… กด ⏹️ เพื่อหยุด (ไม่มีการบันทึกหรืออัปโหลดไฟล์เสียง)');}catch(e){toast('เปิดไมโครโฟนไม่ได้','err');}},
+ stop(){if(this.r)try{this.r.stop();}catch(e){}this.on=false;this.ui();},
+ ui(){const b=$('#mic');if(b){b.classList.toggle('on',this.on);b.textContent=this.on?'⏹️':'🎤';}}};
+
+/* ===== NETWORKING (PeerJS / WebRTC, host-authoritative) ===== */
+const HOSTPFX='dsc-story-room-';
+function genCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<5;i++)c+=A[rnd(A.length)];return c;}
+function iceCfg(){const t=Store.get('dsc_turn')||{};const s=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}];if(t.url)s.push({urls:t.url,username:t.user||'',credential:t.pass||''});return{iceServers:s};}
+const Net={peer:null,conns:{},hc:null,code:null,name:null,tries:0,leaving:false,rt:null,
+ ok(){if(typeof Peer==='undefined'){toast('โหลดระบบออนไลน์ (PeerJS) ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่','err');return false;}return true;},
+ opts(){return{debug:0,config:iceCfg()};},
+ token(){let t=Store.get('dsc_token');if(!t){t=Math.random().toString(36).slice(2)+Date.now().toString(36);Store.set('dsc_token',t);}return t;},
+ host(name,rules,resume){if(!this.ok())return;this.close();this.leaving=false;const code=resume?resume.code:genCode();UI.scr='connecting';UI.connMsg='กำลังเปิดห้อง '+code+'…';V=null;S=null;render();
+  let peer;try{peer=new Peer(HOSTPFX+code,this.opts());}catch(e){toast('สร้างการเชื่อมต่อไม่ได้','err');return this.fail();}this.peer=peer;
+  peer.on('open',()=>{this.tries=0;ROLE='host';ME='h';this.code=code;UI.fxSeen=null;UI.mq=[];UI.lastPhase=null;
+   if(resume){S=resume;for(const p of S.players)if(p.id!=='h')p.connected=false;Rules.sys(S,'🔁 โฮสต์กลับมาเปิดห้องอีกครั้ง');}
+   else S=makeState({mode:'online',code,rules,players:[{id:'h',name,token:this.token()}]});
+   commit();});
+  peer.on('connection',c=>this.onConn(c));
+  peer.on('disconnected',()=>{if(!this.leaving)try{peer.reconnect();}catch(e){}});
+  peer.on('error',e=>{if(this.leaving)return;if(e.type==='unavailable-id'){if(resume&&this.tries++<6){toast('รหัสห้องเดิมยังไม่ว่าง กำลังลองใหม่…');setTimeout(()=>this.host(name,rules,resume),3000);}else if(!resume)this.host(name,rules);else{toast('เปิดห้องเดิมไม่สำเร็จ','err');this.fail();}}
+   else if(['network','server-error','socket-error','socket-closed'].includes(e.type)){toast('เชื่อมต่อเซิร์ฟเวอร์จับคู่ไม่ได้ ('+e.type+')','err');if(!S)this.fail();}
+   else if(e.type==='browser-incompatible'){toast('เบราว์เซอร์นี้ไม่รองรับ WebRTC','err');this.fail();}});},
+ onConn(c){c.on('data',d=>this.hostMsg(c,d));c.on('close',()=>this.connClosed(c));c.on('error',()=>this.connClosed(c));},
+ hostMsg(c,d){if(!S||!d||typeof d!=='object')return;
+  if(d.t==='join'){const name=String(d.name||'').trim().slice(0,16);const tok=String(d.token||'');if(!name){c.send({t:'err',msg:'กรุณาใส่ชื่อ',fatal:1});return;}
+   let p=S.players.find(x=>x.name===name);
+   if(p){const old=this.conns[p.id];if(p.id==='h'||(p.connected&&p.token!==tok&&old&&old.open)){c.send({t:'err',msg:'ชื่อนี้มีคนใช้อยู่ในห้องแล้ว',fatal:1});return;}
+    if(old&&old!==c){old.pid=null;try{old.close();}catch(e){}}p.token=tok;p.connected=true;Rules.sys(S,`🔌 ${p.name} กลับเข้าห้องแล้ว`);Rules.fx(S,{type:'join',pid:p.id,re:1});}
+   else{if(S.phase!=='lobby'){c.send({t:'err',msg:'เกมเริ่มไปแล้ว — กลับเข้าห้องได้เฉพาะชื่อเดิมที่เคยเล่น',fatal:1});return;}if(S.players.length>=10){c.send({t:'err',msg:'ห้องเต็มแล้ว (สูงสุด 10 คน)',fatal:1});return;}
+    p={id:'p'+Math.random().toString(36).slice(2,8),name,charId:null,isBot:false,hand:[],ready:false,connected:true,caught:0,hits:0,falses:0,words:0,token:tok};S.players.push(p);Rules.fx(S,{type:'join',pid:p.id});}
+   c.pid=p.id;this.conns[p.id]=c;c.send({t:'welcome',pid:p.id,code:this.code});commit();return;}
+  const pid=c.pid;if(!pid||this.conns[pid]!==c)return;
+  if(!['char','ready','submit','claim','verify','selfDraw'].includes(d.t)){c.send({t:'err',msg:'คำสั่งไม่ได้รับอนุญาต'});return;}
+  const err=Rules.act(S,pid,d);if(err)c.send({t:'err',msg:err});else commit();},
+ connClosed(c){if(!S||!c.pid||this.conns[c.pid]!==c)return;delete this.conns[c.pid];const p=Rules.P(S,c.pid);if(!p)return;
+  if(S.phase==='lobby')S.players=S.players.filter(x=>x!==p);else{p.connected=false;Rules.sys(S,`📴 ${p.name} หลุดการเชื่อมต่อ (กลับเข้ามาได้ด้วยชื่อเดิม)`);Rules.maybeBegin(S);}
+  Rules.fx(S,{type:'leave',pid:p.id,name:p.name});commit();},
+ broadcast(){for(const pid in this.conns){const c=this.conns[pid];if(c&&c.open)try{c.send({t:'state',s:view(S,pid)});}catch(e){}}},
+ join(code,name){if(!this.ok())return;code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==5){toast('รหัสห้องต้องมี 5 ตัวอักษร','err');return;}name=String(name||'').trim().slice(0,16);if(!name){toast('กรุณาใส่ชื่อ','err');return;}
+  this.close();this.leaving=false;this.code=code;this.name=name;this.tries=0;ROLE='client';ME=null;UI.fxSeen=null;UI.mq=[];UI.lastPhase=null;V=null;S=null;Store.set('dsc_client',{code,name});Store.set('dsc_name',name);UI.scr='connecting';UI.connMsg=`กำลังเข้าห้อง ${code}…`;render();this.cpeer();},
+ cpeer(){let peer;try{peer=new Peer(this.opts());}catch(e){toast('สร้างการเชื่อมต่อไม่ได้','err');return this.fail();}this.peer=peer;
+  peer.on('open',()=>this.cconn());
+  peer.on('disconnected',()=>{if(!this.leaving)try{peer.reconnect();}catch(e){}});
+  peer.on('error',e=>{if(this.leaving)return;if(e.type==='peer-unavailable'){if(!V){toast('ไม่พบห้องนี้ หรือโฮสต์ปิดห้องไปแล้ว','err');this.fail();}else this.retry();}
+   else if(['network','server-error','socket-error','socket-closed','disconnected'].includes(e.type))this.retry();
+   else if(e.type==='browser-incompatible'){toast('เบราว์เซอร์นี้ไม่รองรับ WebRTC','err');this.fail();}});},
+ cconn(){if(this.leaving||!this.peer)return;const c=this.peer.connect(HOSTPFX+this.code,{reliable:true,serialization:'json'});this.hc=c;
+  c.on('open',()=>{this.tries=0;c.send({t:'join',name:this.name,token:this.token()});});
+  c.on('data',d=>this.cmsg(d));c.on('close',()=>{if(this.hc===c)this.retry();});c.on('error',()=>{});},
+ retry(){if(this.leaving||this.rt)return;if(++this.tries>25){toast('เชื่อมต่อใหม่ไม่สำเร็จ ลองกด “กลับเข้าห้อง” จากเมนูอีกครั้ง','err');this.fail();return;}
+  if(V)toast('การเชื่อมต่อหลุด กำลังเชื่อมใหม่… ('+this.tries+')');
+  this.rt=setTimeout(()=>{this.rt=null;if(this.leaving)return;if(!this.peer||this.peer.destroyed)this.cpeer();else if(this.peer.disconnected){try{this.peer.reconnect();}catch(e){}setTimeout(()=>this.cconn(),1500);}else this.cconn();},2500);},
+ cmsg(d){if(!d||typeof d!=='object')return;
+  if(d.t==='welcome')ME=d.pid;
+  else if(d.t==='state'&&d.s)setView(d.s);
+  else if(d.t==='err'){toast(d.msg,'err');if(d.fatal)this.fail();else if(UI.lastSent){const tx=$('#gTx');if(tx&&!tx.value){tx.value=UI.lastSent;UI.draft=UI.lastSent;updWc();}UI.lastSent=null;}}},
+ toHost(m){if(this.hc&&this.hc.open)this.hc.send(m);else toast('ยังไม่ได้เชื่อมต่อกับโฮสต์ กำลังลองใหม่…','err');},
+ fail(){this.close();ROLE=null;V=null;S=null;UI.scr='online';render();},
+ close(){this.leaving=true;clearTimeout(this.rt);this.rt=null;try{if(this.peer)this.peer.destroy();}catch(e){}this.peer=null;this.hc=null;this.conns={};}
+};
+
+/* ===== APP CORE / SAVE & RECOVERY ===== */
+let S=null,V=null,ME=null,ROLE=null;
+const UI={scr:'menu',sub:null,fxSeen:null,draft:'',gest:null,mq:[],encTab:'theme',tut:0,tq:0,tRes:null,hidden:false,rev:false,lastPhase:null,lastStory:'',cfg:{},joinCode:'',connMsg:'',lastSent:null};
+function send(m){if(ROLE==='client'){Net.toHost(m);return null;}if(!S)return 'ไม่มีเกม';const e=Rules.act(S,ME,m);if(e){toast(e,'err');return e;}commit();return null;}
+function commit(){if(!S)return;if(ROLE==='solo')Store.set('dsc_solo',S);if(ROLE==='host'){Store.set('dsc_host',S);Net.broadcast();}setView(view(S,ME));Bots.tick();}
+function setView(v){const first=UI.fxSeen==null;if(v.phase!==UI.lastPhase){if(v.phase==='reveal')UI.rev=false;if(v.phase!=='over')UI.sub=null;UI.lastPhase=v.phase;}
+ V=v;const fx=v.fx||[];
+ if(first)UI.fxSeen=fx.length?fx[fx.length-1].seq:0;else for(const f of fx)if(f.seq>UI.fxSeen){UI.fxSeen=f.seq;try{onFx(f);}catch(e){console.error(e);}}
+ if(UI.lastSent&&v.story.some(e=>e.kind==='tell'&&e.pid===ME&&e.text===UI.lastSent.replace(/\s+/g,' ').trim()))UI.lastSent=null;
+ render();}
+const pl=id=>V&&V.players.find(p=>p.id===id);
+const nm=(id,f)=>{const p=pl(id);return p?p.name:(f||'?');};
+const chOf=p=>p&&p.charId?CH[p.charId]:null;
+const avatar=(p,cls)=>{const c=chOf(p);return el('span',{class:'av '+(c?c.grp:'')+(cls?' '+cls:''),text:c?c.emo:'🙂'});};
+
+/* ===== UI HELPERS ===== */
+function S_(k,...kids){return el('div',{class:'scr','data-k':k},el('div',{class:'wrap'},...kids));}
+function go(s){UI.scr=s;render();}
+const back=to=>el('button',{class:'btn ghost',text:'← กลับ',onclick:()=>go(to)});
+const seg=(opts,cur,on)=>el('div',{class:'seg'},opts.map(([v,l])=>el('button',{class:'btn sm ghost'+(v===cur?' on':''),text:l,onclick:()=>on(v)})));
+const RULESOPT=[['standard','📘 มาตรฐาน'],['chaos','🌪️ โหมดป่วน']];
+const RULETXT={standard:'ใช้เฉพาะการ์ดธีมเรื่องและการ์ดกับดักลับ เหมาะกับรอบแรก',chaos:`เพิ่มการ์ดพิเศษ ${SPECIALS.length} แบบ เปิดอัตโนมัติทุก 3 ท่อนเล่า — เปลี่ยนธีม กลับทิศ คำต้องห้าม เปลี่ยนเสียง โล่ โบนัส และอื่น ๆ`};
+const DIFFTXT={easy:'บอทใจดี เผลอพูดคำเสี่ยงบ่อย จับกับดักช้าและพลาดบ้าง',normal:'บอทสมดุล ล่อคำได้ดีและจับกับดักค่อนข้างไว',hard:'บอทเจ้าเล่ห์ ระวังปากสุด ๆ เล็งล่อคุณโดยตรงและจับไวมาก'};
+function cardNode(c,o={}){return el('div',{class:`tcard ty-${c.ty}${o.sm?' sm':''}${o.flip?' flip':''}`,onclick:o.onClick||null,style:o.delay?`animation-delay:${o.delay}s`:null},el('span',{class:'tp',text:TYN[c.ty]}),el('div',{class:'ic',text:c.icon}),el('div',{class:'lb2',text:c.main}),el('div',{class:'sub',text:c.sub}),o.claim?el('button',{class:'claim',text:'จับ!',disabled:!o.can,onclick:ev=>{ev.stopPropagation();o.claim();}}):null);}
+function backNode(){return el('div',{class:'tcard sm back'},el('span',{class:'tp',text:'ความลับ'}),el('div',{class:'ic',text:'🔮'}),el('div',{class:'lb2',text:'ซ่อนอยู่'}));}
+function spNode(sp){return el('div',{class:'tcard wide ty-S'},el('span',{class:'tp',text:'การ์ดพิเศษ'}),el('div',{class:'ic',text:sp.icon}),el('div',{class:'lb2',text:sp.name}),el('div',{class:'sub',text:'ผล: '+sp.effect}),el('div',{class:'sub',text:'ตัดสิน: '+sp.resolve}));}
+function themeNode(t,o={}){return el('div',{class:'tcard wide ty-T'+(o.flip?' flip':''),onclick:o.onClick||null,style:o.delay?`animation-delay:${o.delay}s`:null},el('span',{class:'tp',text:'การ์ดธีมเรื่อง'}),artNode(sceneOf(t),'cart'),el('div',{class:'lb2',text:t.icon+' '+t.title}),el('div',{class:'sub',text:'📍 '+t.place}),el('div',{class:'sub',text:t.cast.map(id=>CH[id].emo+' '+CH[id].name).join(' • ')}));}
+function markText(t,hits){const hs=[...new Set((hits||[]).filter(h=>h&&t.includes(h)))];if(!hs.length)return[t];const re=new RegExp('('+hs.map(h=>h.replace(/[.*+?^${}()|[\]\\]/g,'\\ CODEBLOCK0 ')).join('|')+')');return t.split(re).map((x,i)=>i%2?el('mark',{text:x}):x);}
+function openModal(nodes){const ov=$('#ov');put(ov,el('div',{class:'panel mod'},...nodes));ov.classList.add('on');}
+function closeModal(){const ov=$('#ov');ov.classList.remove('on');ov.replaceChildren();const n=UI.mq.shift();if(n)setTimeout(()=>{if(!ov.classList.contains('on'))openModal(n());else UI.mq.unshift(n);},160);}
+function closeModalSilent(){const ov=$('#ov');ov.classList.remove('on');ov.replaceChildren();}
+function qModal(b){if($('#ov').classList.contains('on'))UI.mq.push(b);else openModal(b());}
+function confetti(){const cs=['#f6cf74','#ff86c0','#8d55ff','#4d74ff','#7dffb5'];for(let i=0;i<90;i++){const d=el('div',{class:'cf',style:`left:${Math.random()*100}vw;background:${pick(cs)};animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*1.2}s`});document.body.append(d);setTimeout(()=>d.remove(),6500);}}
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('คัดลอกแล้ว ✓')).catch(()=>openModal([el('h3',{text:'คัดลอกด้วยตัวเอง'}),el('textarea',{value:t,style:'height:140px'}),el('button',{class:'btn',text:'ปิด',onclick:closeModal})]));}
+function shareLink(code){return /^https?:$/.test(location.protocol)?location.origin+location.pathname+'?room='+code:'';}
+function storyLines(){const out=[];for(const e of V.story){if(e.kind==='tell'){const p=pl(e.pid);const c=chOf(p);out.push(el('p',null,el('b',{text:(c?c.emo+' ':'')+(p?p.name:'')+': '}),...markText(e.text,e.hits),e.gesture?el('span',{class:'gtag',text:GEST[e.gesture][0]+' '+GEST[e.gesture][1]}):null));}else if(/จับ|การ์ดพิเศษ|คำต้องห้าม|🏆|เปิดฉาก/.test(e.text))out.push(el('p',{class:'s',text:e.text}));}if(!out.length)out.push(el('p',{class:'s',text:'ยังไม่มีใครเริ่มเล่า…'}));return out;}
+function storyModal(){if(!V)return;const t=TH[V.theme];openModal([el('h2',{class:'gold ct',text:'📖 นิทานที่เล่ามาแล้ว'}),el('div',{class:'st-head'},artNode(sceneOf(t)),el('div',{class:'st-title'},el('small',{text:'กาลครั้งหนึ่ง…'}),el('b',{text:t.icon+' '+t.title}))),el('div',{class:'book'},storyLines()),el('button',{class:'btn',text:'ปิด',onclick:closeModal})]);const b=$('#ov .book');if(b)b.scrollTop=b.scrollHeight;}
+function gestModal(){const pickG=k=>{UI.gest=k;closeModal();render();};
+ openModal([el('h2',{class:'gold ct',text:'🎭 ท่าที่คุณทำจริงตอนเล่า'}),el('p',{class:'small ct',text:'เลือกเฉพาะท่าที่คุณทำจริงในโลกจริง ระบบไม่ใช้กล้อง ข้อมูลนี้ใช้ตรวจกับดักท่าทางของเพื่อน'}),
+  el('div',{class:'ggrid'},el('button',{class:'gbtn'+(UI.gest?'':' on'),onclick:()=>pickG(null)},el('span',{text:'🚫'}),'ไม่ได้ทำท่า'),Object.entries(GEST).map(([k,x])=>el('button',{class:'gbtn'+(UI.gest===k?' on':''),onclick:()=>pickG(k)},el('span',{text:x[0]}),x[1]))),
+  el('button',{class:'btn ghost',text:'ปิด',onclick:closeModal})]);}
+
+/* ===== FX → modals / sounds ===== */
+function onFx(f){switch(f.type){
+ case 'tell':Snd.play('card');break;
+ case 'begin':Snd.play('chime');break;
+ case 'trap':Snd.play(f.tgt===ME?'penalty':'trap');qModal(()=>trapResultNodes(f,true));break;
+ case 'fail':Snd.play('penalty');if(f.by===ME||f.tgt===ME)qModal(()=>trapResultNodes(f,false));else toast(`❌ ${nm(f.by)} ประกาศจับ ${nm(f.tgt)} ผิด โดนจั่ว 1 ใบ`);break;
+ case 'shielded':toast(`🛡️ ${nm(f.tgt)} มีโล่ กับดักของ ${nm(f.by)} ไม่มีผล`);break;
+ case 'forbid':Snd.play('penalty');toast(`🚫 ${nm(f.pid)} พูดคำต้องห้าม “${f.word}” จั่ว 1 ใบ`,f.pid===ME?'err':'');break;
+ case 'special':Snd.play('magic');qModal(()=>specialNodes(f));break;
+ case 'bonus':Snd.play('trap');toast(`🌠 ${nm(f.pid)} รับโบนัส ทิ้งการ์ด 1 ใบ!`);break;
+ case 'verify':if(f.tgt===ME)qModal(()=>verifyNodes(f));else toast(`🤔 ${nm(f.by)} อ้างท่าทางของ ${nm(f.tgt)} — รอการยืนยัน`);break;
+ case 'self':toast(`🙋 ${nm(f.pid)} ยอมรับโทษ จั่ว 1 ใบ`);break;
+ case 'join':toast(f.re?`🔌 ${nm(f.pid)} กลับเข้าห้องแล้ว`:`🙋 ${nm(f.pid)} เข้าห้องแล้ว`);break;
+ case 'leave':toast(`📴 ${f.name||'ผู้เล่น'} ออกจากการเชื่อมต่อ`);break;
+ case 'win':Snd.play('win');confetti();UI.mq=[];closeModalSilent();break;}}
+function trapResultNodes(f,ok){const c=TRAP[f.card];return[
+ el('div',{class:'stamp '+(ok?'ok':'no'),text:ok?'✔ ตรวจแล้ว: กับดักสำเร็จ':'✘ ตรวจแล้ว: จับไม่สำเร็จ'}),
+ el('h2',{class:'gold ct',text:ok?(f.tgt===ME?'คุณติดกับดักแล้ว! 😱':f.by===ME?'คุณจับได้! 🎉':'ติดกับดัก! 🪤'):'ประกาศจับผิด! 🙈'}),
+ el('div',{class:'row ct'},avatar(pl(f.by),'mid'),el('b',{text:'➜ 🪤 ➜'}),avatar(pl(f.tgt),'mid')),
+ el('p',{class:'ct',text:`${nm(f.by)} ประกาศจับ ${nm(f.tgt)}`}),
+ el('div',{class:'cards3'},cardNode(c)),
+ el('div',{class:'small',text:'ท่อนเล่าที่ถูกตรวจ:'}),el('div',{class:'quote'},...markText(f.text||'',ok&&typeof f.hit==='string'?[f.hit]:[])),
+ el('div',{class:'callout',text:ok?`เหตุผล: ${TYN[c.ty]} — ตรวจพบ “${f.hit}” ตรงกับเงื่อนไข ${c.text}`:`เหตุผล: ${f.why}`}),
+ el('p',{class:'small ct',text:ok?`${nm(f.tgt)} จั่วเพิ่ม ${f.n} ใบ • ${nm(f.by)} ทิ้งการ์ดใบนี้ (เหลือ ${f.left} ใบ)`:`${nm(f.by)} โดนจั่วเพิ่ม 1 ใบเพราะประกาศจับผิด`}),
+ el('button',{class:'btn',text:'เล่าต่อ!',onclick:closeModal})];}
+function specialNodes(f){const sp=SP[f.sp];return[el('h2',{class:'gold ct',text:'🌪️ การ์ดพิเศษเปิดแล้ว!'}),el('div',{class:'cards3 flip'},spNode(sp)),el('div',{class:'callout',text:'ผลลัพธ์: '+f.note}),el('p',{class:'small ct',text:'ตัดสิน: '+sp.resolve}),el('button',{class:'btn',text:'รับทราบ',onclick:closeModal})];}
+function verifyNodes(f){const c=TRAP[f.card];return[el('h2',{class:'gold ct',text:'🤔 ยืนยันท่าทาง'}),el('p',{text:`${nm(f.by)} อ้างว่าตอนเล่าท่อนนี้ ${nm(f.tgt)} ${c.text} จริงหรือไม่? โปรดตอบตามจริง`}),el('div',{class:'cards3'},cardNode(c)),el('div',{class:'quote',text:f.text||''}),
+ el('div',{class:'row ct'},el('button',{class:'btn ghost',text:'ไม่ได้ทำ',onclick:()=>{closeModal();send({t:'verify',id:f.id,yes:false});}}),el('button',{class:'btn pink',text:'ใช่ ทำจริง',onclick:()=>{closeModal();send({t:'verify',id:f.id,yes:true});}}))];}
+function claimTargets(cid){if(!V||V.phase!=='play')return[];return V.story.filter(e=>e.kind==='tell').slice(-2).filter(e=>e.pid!==ME&&!V.resolved[e.id+':'+cid]).reverse();}
+function claimModal(cid){const tg=claimTargets(cid);if(!tg.length){toast('ตอนนี้ยังไม่มีท่อนเล่าของคนอื่นให้จับด้วยการ์ดใบนี้','err');return;}const c=TRAP[cid];let sel=tg[0].id;
+ const list=el('div',{class:'ccol'});for(const e of tg){const b=el('button',{class:'btn ghost sm'+(e.id===sel?' on':''),style:'text-align:left;border-radius:12px;white-space:normal',onclick:()=>{sel=e.id;for(const x of list.children)x.classList.toggle('on',x===b);}},`${nm(e.pid)} #${e.no}${e.shield?' 🛡️':''}: ${e.text.slice(0,110)}${e.text.length>110?'…':''}`+(e.gesture?` [ท่า: ${GEST[e.gesture][1]}]`:''));list.append(b);}
+ openModal([el('h2',{class:'gold ct',text:'🪤 ประกาศกับดัก!'}),el('div',{class:'cards3'},cardNode(c)),el('div',{class:'callout'},el('b',{text:TYN[c.ty]+': '}),TYRULE[c.ty]),el('div',{class:'small',text:'เลือกท่อนเล่าที่เพื่อนติดกับดัก (จับได้เฉพาะ 2 ท่อนล่าสุด):'}),list,
+  c.ty==='G'&&V.mode==='online'?el('p',{class:'small warn',text:'ถ้าเพื่อนไม่ได้เลือกท่านี้ไว้ ระบบจะส่งคำขอให้เพื่อนยืนยันว่าทำท่าจริงหรือไม่'}):null,
+  el('p',{class:'small warn',text:'⚠️ ระบบตรวจแบบตรงตัวเท่านั้น ถ้าจับผิด คุณต้องจั่วเพิ่ม 1 ใบ'}),
+  el('div',{class:'row ct'},el('button',{class:'btn ghost',text:'ยกเลิก',onclick:closeModal}),el('button',{class:'btn pink',text:'จับ! เปิดการ์ด',onclick:()=>{closeModal();send({t:'claim',eid:sel,card:cid});}}))]);}
+function cardModal(id,preview){const c=TRAP[id];const mine=!!(V&&V.phase==='play'&&!preview);const myTurn=mine&&V.players[V.turn].id===ME;
+ openModal([el('div',{class:'cards3'},cardNode(c)),el('h3',{class:'ct',text:c.text}),el('div',{class:'callout'},el('b',{text:TYN[c.ty]+': '}),TYRULE[c.ty]),
+  c.ty==='A'?el('p',{class:'small',text:'เงื่อนไขตรวจ: '+ACT[c.key].desc}):null,c.ty==='G'&&GEST[c.key][2].length?el('p',{class:'small',text:'นับเสียงที่พิมพ์ด้วย: '+GEST[c.key][2].join(', ')}):null,
+  el('div',{class:'quote'},el('b',{text:'💡 ประโยคล่อแนะนำ: '}),c.hint),
+  el('div',{class:'row ct'},myTurn?el('button',{class:'btn alt sm',text:'ใส่ประโยคล่อในช่องเล่า',onclick:()=>{const tx=$('#gTx');if(tx){tx.value=(tx.value.trim()+' '+c.hint).trim();UI.draft=tx.value;updWc();}closeModal();}}):null,mine?el('button',{class:'btn pink sm',text:'จับ!',onclick:()=>{closeModal();claimModal(id);}}):null,el('button',{class:'btn sm',text:'ปิด',onclick:closeModal}))]);}
+function rulesNodes(){return[el('h2',{class:'gold ct',text:'📜 กติกาฉบับย่อ'}),el('ul',{class:'rl'},
+ el('li',{text:'ทุกคนได้การ์ดกับดักลับ 3 ใบ เป้าหมายคือทิ้งให้หมดก่อนใคร'}),
+ el('li',{text:'ผลัดกันเล่านิทานต่อจากเรื่องเดิมตามลำดับ ท่อนละอย่างน้อย 10 คำ และต้องเกี่ยวกับการ์ดธีม'}),
+ el('li',{text:'ถ้าเพื่อนพูดหรือทำตรงตามการ์ดของคุณ กด “จับ!” ได้ทันที (เฉพาะ 2 ท่อนล่าสุด)'}),
+ el('li',{text:'จับสำเร็จ: คุณทิ้งการ์ดใบนั้น และเพื่อนจั่วเพิ่ม 1 ใบ • จับผิด: คุณจั่วเพิ่ม 1 ใบ'}),
+ el('li',{text:'คำ: '+TYRULE.W}),el('li',{text:'วลี: '+TYRULE.P}),el('li',{text:'ท่าทาง: '+TYRULE.G}),el('li',{text:'การกระทำ: '+TYRULE.A}),
+ el('li',{text:'ชนะ: คนแรกที่การ์ดหมดมือ ถ้าหลายคนจับพร้อมกัน โฮสต์ตัดสินตามลำดับคำประกาศที่มาถึงก่อน คนแรกที่มือว่างชนะทันทีและเกมจบ'}),
+ el('li',{text:'โหมดป่วน: เปิดการ์ดพิเศษอัตโนมัติทุก 3 ท่อนเล่า'}),
+ el('li',{text:'ปุ่ม “จั่วโทษ” ใช้เมื่อยอมรับเองว่าเผลอทำผิดในโลกจริง'})),el('button',{class:'btn',text:'เข้าใจแล้ว',onclick:closeModal})];}
+function settingsNodes(){const c=Snd.cfg,t=Store.get('dsc_turn')||{};const tog=(k,lab)=>el('button',{class:'btn sm '+(c[k]?'':'ghost'),text:(c[k]?'🔊 ':'🔇 ')+lab+(c[k]?': เปิด':': ปิด'),onclick:()=>{Snd.init();c[k]=!c[k];Snd.save();openModal(settingsNodes());}});
+ const rng=k=>el('input',{type:'range',min:0,max:1,step:.05,value:c[k],oninput:e=>{c[k]=+e.target.value;Snd.save();}});
+ return[el('h2',{class:'gold ct',text:'⚙️ ตั้งค่า'}),el('h3',{text:'เสียง'}),el('div',{class:'row'},tog('mu','เพลงประกอบ')),rng('mv'),el('div',{class:'row'},tog('sx','เสียงเอฟเฟกต์')),rng('sv'),
+  el('h3',{text:'เซิร์ฟเวอร์ TURN (ไม่บังคับ)'}),el('p',{class:'small',text:'ใช้เมื่อเครือข่ายเข้มงวด (เช่น Wi-Fi องค์กร หรือเน็ตมือถือบางเจ้า) จนเชื่อมต่อตรงไม่ได้ ใส่ข้อมูล TURN ของคุณเอง ทุกคนในห้องควรใส่เหมือนกัน'}),
+  el('input',{id:'tUrl',placeholder:'turn:turn.example.com:3478',value:t.url||''}),el('input',{id:'tUser',placeholder:'username',value:t.user||'',style:'margin-top:6px'}),el('input',{id:'tPass',placeholder:'credential',value:t.pass||'',type:'password',style:'margin-top:6px'}),
+  el('div',{class:'row ct'},el('button',{class:'btn alt sm',text:'บันทึก TURN',onclick:()=>{Store.set('dsc_turn',{url:$('#tUrl').value.trim(),user:$('#tUser').value.trim(),pass:$('#tPass').value});toast('บันทึกแล้ว มีผลกับการเชื่อมต่อครั้งถัดไป');}}),el('button',{class:'btn sm',text:'ปิด',onclick:closeModal}))];}
+function confirmLeave(){const msg=ROLE==='host'?'ถ้าออก ห้องจะปิดชั่วคราว คุณเปิดห้องเดิมต่อได้จากเมนูหลัก ผู้เล่นคนอื่นจะเชื่อมกลับอัตโนมัติ':ROLE==='client'?'คุณกลับเข้าห้องได้ภายหลังด้วยชื่อเดิมและรหัสห้องเดิม':'เกมถูกบันทึกไว้ กด “เล่นต่อ” จากเมนูหลักได้';
+ openModal([el('h2',{class:'gold ct',text:'ออกจากเกม?'}),el('p',{text:msg}),el('div',{class:'row ct'},el('button',{class:'btn ghost',text:'อยู่ต่อ',onclick:closeModal}),el('button',{class:'btn pink',text:'ออก',onclick:()=>{UI.mq=[];closeModal();leaveGame();}}))]);}
+function leaveGame(){Bots.reset();Voice.stop();if(ROLE==='client'||ROLE==='host')Net.close();if(V&&V.phase==='over'){if(ROLE==='solo')Store.del('dsc_solo');if(ROLE==='client')Store.del('dsc_client');if(ROLE==='host')Store.del('dsc_host');}
+ S=null;V=null;ROLE=null;ME=null;UI.scr='menu';UI.sub=null;UI.mq=[];UI.lastPhase=null;UI.draft='';closeModalSilent();render();}
+
+/* ===== SESSION START ===== */
+function startSolo(){const c=UI.cfg;const name=(c.name||'').trim().slice(0,16)||'ผู้กล้า';Store.set('dsc_name',name);Net.close();Bots.reset();
+ const bn=shuffle(BOTNAMES).slice(0,c.bots);S=makeState({mode:'solo',rules:c.rules,diff:c.diff,players:[{id:'h',name}].concat(bn.map((n,i)=>({id:'b'+(i+1),name:n,isBot:true})))});S.phase='char';
+ ROLE='solo';ME='h';UI.fxSeen=null;UI.sub=null;UI.mq=[];UI.lastPhase=null;UI.draft='';commit();}
+function resumeSolo(){const s=Store.get('dsc_solo');if(!s||s.v!==3){toast('ไม่พบเกมที่บันทึกไว้','err');return;}Net.close();Bots.reset();S=s;ROLE='solo';ME='h';UI.fxSeen=null;UI.mq=[];UI.lastPhase=null;commit();}
+
+/* ===== RENDER ===== */
+function render(){try{_render();}catch(e){console.error(e);put($('#app'),el('div',{class:'scr ct'},el('div',{class:'panel wrap'},el('h2',{text:'เกิดข้อผิดพลาดในการแสดงผล'}),el('p',{text:String(e&&e.message||e)}),el('button',{class:'btn',text:'กลับเมนูหลัก',onclick:()=>leaveGame()}))));}}
+function _render(){if(V){if(V.phase==='play'){gameRender();return;}const m={lobby:scrLobby,char:scrChar,theme:scrTheme,reveal:scrReveal,over:UI.sub==='recap'?scrRecap:scrWin};mount((m[V.phase]||scrLobby)());return;}
+ const m={menu:scrMenu,modes:scrModes,solo:scrSolo,online:scrOnline,ency:scrEncy,tut:scrTut,connecting:scrConnecting};mount((m[UI.scr]||scrMenu)());}
+function mount(node){const app=$('#app');const cur=app.firstChild;const sc=cur&&cur.dataset&&cur.dataset.k===node.dataset.k?cur.scrollTop:0;app.replaceChildren(node);node.scrollTop=sc;}
+
+function scrMenu(){const solo=Store.get('dsc_solo'),cs=Store.get('dsc_client'),hs=Store.get('dsc_host');
+ return S_('menu',
+  el('div',{class:'hero'},artNode('castle'),el('span',{class:'spk',style:'left:8%;top:14%',text:'✨'}),el('span',{class:'spk',style:'right:10%;top:22%;animation-delay:1s',text:'🌟'}),el('span',{class:'spk',style:'left:22%;top:48%;animation-delay:.5s',text:'🦋'}),el('span',{class:'spk',style:'right:24%;top:52%;animation-delay:1.5s',text:'🪄'}),el('div',{class:'cast',text:'👠🧜‍♀️❄️🦁🧞🐉⛄👽🪝'})),
+  el('div',{class:'logo'},el('h1',null,'ศึกนิทานป่วน',el('br'),el('span',{class:'l2',text:'ก๊วนดิสนีย์'})),el('div',{class:'en',text:'DISNEY STORY CHAOS'}),el('div',{class:'tag',text:'“เล่าเรื่องให้เนียน วางกับดักให้แสบ อย่าเผลอพูดในสิ่งที่เพื่อนรอ!”'})),
+  el('div',{class:'menu'},el('button',{class:'btn big',text:'✨ เริ่มเล่น',onclick:()=>go('modes')}),
+   solo&&solo.v===3&&solo.phase!=='over'?el('button',{class:'btn alt',text:'▶️ เล่นต่อเกมเดี่ยวที่ค้างไว้',onclick:resumeSolo}):null,
+   cs&&cs.code?el('button',{class:'btn alt',text:`🔌 กลับเข้าห้อง ${cs.code} (${cs.name})`,onclick:()=>Net.join(cs.code,cs.name)}):null,
+   hs&&hs.v===3&&hs.phase!=='over'?el('button',{class:'btn alt',text:`👑 เปิดห้อง ${hs.code} ต่อ (โฮสต์)`,onclick:()=>Net.host(null,null,hs)}):null,
+   el('button',{class:'btn pink',text:'🎓 วิธีเล่น + ฝึกจับกับดัก',onclick:()=>{UI.tut=0;UI.tq=0;UI.tRes=null;go('tut');}}),
+   el('button',{class:'btn ghost',text:'📚 สารานุกรมการ์ด',onclick:()=>go('ency')}),
+   el('button',{class:'btn ghost',text:'⚙️ ตั้งค่าเสียงและเครือข่าย',onclick:()=>openModal(settingsNodes())})),
+  el('p',{class:'small ct',text:'ผู้เล่น 3–10 คน • อายุ 10 ปีขึ้นไป • 15–30 นาที'}),
+  el('p',{class:'small ct',style:'opacity:.6',text:'เกมแฟนเมดเพื่อความสนุกในหมู่เพื่อน ชื่อตัวละครเป็นของเจ้าของลิขสิทธิ์ ภาพและข้อความในเกมสร้างขึ้นใหม่ทั้งหมด'}));}
+function scrModes(){return S_('modes',el('h2',{class:'gold ct',text:'เลือกโหมดการเล่น'}),el('div',{class:'optgrid'},
+ el('div',{class:'panel opt',onclick:()=>go('solo')},artNode('night'),el('div',{class:'ob'},el('div',{class:'oi',text:'🤖'}),el('h3',{text:'เล่นเดี่ยวกับบอท'}),el('p',{class:'small',text:'คุณ 1 คน + บอท 2–9 ตัว บอทเล่าเรื่องต่อเนื่อง วางกับดักล่อคุณ และคอยจับเมื่อคุณเผลอ เลือกความยากได้ 3 ระดับ'}))),
+ el('div',{class:'panel opt',onclick:()=>go('online')},artNode('town'),el('div',{class:'ob'},el('div',{class:'oi',text:'🌐'}),el('h3',{text:'ออนไลน์กับเพื่อน (P2P)'}),el('p',{class:'small',text:'3–10 คน เชื่อมต่อตรงผ่าน WebRTC ใช้รหัสห้อง 5 ตัว การ์ดลับส่งถึงเจ้าของเท่านั้น หลุดแล้วกลับเข้าห้องได้'})))),back('menu'));}
+function scrSolo(){const c=UI.cfg;return S_('solo',el('h2',{class:'gold ct',text:'🤖 ตั้งค่าเกมเดี่ยว'}),el('div',{class:'panel'},
+ el('label',{class:'lb',text:'ชื่อของคุณ'}),el('input',{value:c.name,maxlength:16,placeholder:'ผู้กล้า',oninput:e=>{c.name=e.target.value;}}),
+ el('label',{class:'lb',text:`จำนวนบอท (รวมคุณเป็น ${c.bots+1} คน)`}),seg([2,3,4,5,6,7,8,9].map(n=>[n,String(n)]),c.bots,v=>{c.bots=v;render();}),
+ el('label',{class:'lb',text:'ความยากของบอท'}),seg([['easy','ง่าย'],['normal','ปกติ'],['hard','ยาก']],c.diff,v=>{c.diff=v;render();}),el('p',{class:'small',text:DIFFTXT[c.diff]}),
+ el('label',{class:'lb',text:'กติกา'}),seg(RULESOPT,c.rules,v=>{c.rules=v;render();}),el('p',{class:'small',text:RULETXT[c.rules]})),
+ el('div',{class:'row ct'},back('modes'),el('button',{class:'btn big',text:'เริ่มผจญภัย ✨',onclick:startSolo})));}
+function scrOnline(){const c=UI.cfg;return S_('online',el('h2',{class:'gold ct',text:'🌐 เล่นออนไลน์กับเพื่อน'}),
+ el('div',{class:'panel'},el('label',{class:'lb',text:'ชื่อของคุณ (ใช้ชื่อเดิมเพื่อกลับเข้าห้องเมื่อหลุด)'}),el('input',{value:c.name,maxlength:16,oninput:e=>{c.name=e.target.value;}})),
+ el('div',{class:'optgrid'},
+  el('div',{class:'panel'},el('h3',{text:'👑 สร้างห้องใหม่'}),el('label',{class:'lb',text:'กติกา'}),seg(RULESOPT,c.rules,v=>{c.rules=v;render();}),el('p',{class:'small',text:'คุณจะเป็นโฮสต์ที่ถือสถานะเกม ต้องเปิดหน้านี้ค้างไว้ตลอดเกม'}),el('button',{class:'btn',style:'margin-top:8px',text:'สร้างห้อง',onclick:()=>{const n=(c.name||'').trim();if(!n){toast('กรุณาใส่ชื่อ','err');return;}Store.set('dsc_name',n);Net.host(n.slice(0,16),c.rules);}})),
+  el('div',{class:'panel'},el('h3',{text:'🚪 เข้าร่วมห้อง'}),el('label',{class:'lb',text:'รหัสห้อง 5 ตัว'}),el('input',{value:UI.joinCode||'',maxlength:5,style:'text-transform:uppercase;letter-spacing:4px;font-family:Mitr',oninput:e=>{UI.joinCode=e.target.value.toUpperCase();}}),el('button',{class:'btn alt',style:'margin-top:8px',text:'เข้าห้อง',onclick:()=>Net.join(UI.joinCode,c.name)}))),
+ el('div',{class:'panel small'},el('b',{text:'🔧 ระบบออนไลน์ใช้บริการภายนอกเหล่านี้'}),el('ul',{class:'rl'},
+  el('li',{text:'ไลบรารี PeerJS (โหลดจาก unpkg.com) สำหรับ WebRTC'}),
+  el('li',{text:'เซิร์ฟเวอร์จับคู่สาธารณะของ PeerJS (0.peerjs.com) ใช้แค่ตอนแนะนำให้อุปกรณ์รู้จักกัน ไม่ได้ส่งข้อมูลเกม'}),
+  el('li',{text:'STUN ของ Google และ Cloudflare ช่วยหาเส้นทางเชื่อมต่อตรง'}),
+  el('li',{text:'TURN ไม่ได้ใส่มาให้ ถ้าเครือข่ายเข้มงวดจนต่อไม่ได้ ให้ใส่ TURN ของคุณเองในตั้งค่า'}),
+  el('li',{text:'โฮสต์ถือสถานะเกมทั้งหมด และส่งการ์ดลับให้เจ้าของเท่านั้น เครื่องอื่นไม่ได้รับข้อมูลมือของคนอื่นเลย'}))),
+ el('div',{class:'row ct'},back('modes'),el('button',{class:'btn ghost',text:'⚙️ ตั้งค่า TURN',onclick:()=>openModal(settingsNodes())})));}
+function scrConnecting(){return S_('connecting',el('div',{class:'panel ct'},el('div',{class:'spin',text:'🔮'}),el('h3',{text:UI.connMsg||'กำลังเชื่อมต่อ…'}),el('p',{class:'small',text:'ถ้าค้างนานเกิน 20 วินาที ตรวจอินเทอร์เน็ตหรือรหัสห้องอีกครั้ง'}),el('button',{class:'btn ghost',text:'ยกเลิก',onclick:()=>{Net.close();ROLE=null;S=null;V=null;go('online');}})));}
+function scrLobby(){const v=V,host=ROLE==='host';const link=shareLink(v.code);
+ return S_('lobby',el('h2',{class:'gold ct',text:'🏰 ห้องรอผู้เล่น'}),
+  el('div',{class:'panel ct'},el('div',{class:'small',text:'รหัสห้อง'}),el('div',{class:'bigcode',text:v.code}),el('div',{class:'row ct'},el('button',{class:'btn sm alt',text:link?'📋 คัดลอกลิงก์เชิญ':'📋 คัดลอกรหัสห้อง',onclick:()=>copy(link||v.code)}),navigator.share&&link?el('button',{class:'btn sm ghost',text:'📤 แชร์',onclick:()=>navigator.share({title:'ศึกนิทานป่วน ก๊วนดิสนีย์',text:'มาเล่นด้วยกัน! รหัสห้อง '+v.code,url:link}).catch(()=>{})}):null),link?null:el('p',{class:'small',text:'ไฟล์นี้ไม่ได้เปิดผ่านเว็บ ลิงก์เชิญจึงใช้ไม่ได้ ให้เพื่อนกรอกรหัสห้องแทน'})),
+  el('div',{class:'panel'},el('h3',{text:`ผู้เล่น ${v.players.length}/10`}),v.players.map(p=>el('div',{class:'prow'},el('span',{text:p.id==='h'?'👑':'🧑'}),el('span',{text:p.name+(p.id===ME?' (คุณ)':'')}),el('span',{class:'small '+(p.connected?'ok':'warn'),text:p.connected?'ออนไลน์':'หลุด'})))),
+  el('div',{class:'panel'},el('h3',{text:'กติกา'}),host?seg(RULESOPT,v.rules,x=>send({t:'setRules',v:x})):el('p',{text:v.rules==='chaos'?'🌪️ โหมดป่วน':'📘 โหมดมาตรฐาน'}),el('p',{class:'small',text:RULETXT[v.rules]})),
+  el('div',{class:'row ct'},el('button',{class:'btn ghost',text:'ออกจากห้อง',onclick:confirmLeave}),host?el('button',{class:'btn big',text:v.players.length<3?`รออีก ${3-v.players.length} คน`:'เริ่มเกม ✨',disabled:v.players.length<3,onclick:()=>send({t:'start'})}):el('p',{class:'small',text:'⏳ รอโฮสต์เริ่มเกม…'})));}
+function scrChar(){const v=V,me=pl(ME),host=ROLE!=='client';if(!me)return S_('char',el('p',{text:'กำลังโหลด…'}));const mc=chOf(me);const taken={};for(const p of v.players)if(p.charId)taken[p.charId]=p;
+ const grid=g=>el('div',null,el('h3',{text:GRPN[g]}),el('div',{class:'cgrid'},CHARS.filter(c=>c.grp===g).map(c=>{const t=taken[c.id];return el('div',{class:`ccard${me.charId===c.id?' sel':''}${t&&t.id!==ME?' taken':''}`,onclick:()=>{if(t&&t.id!==ME){toast(`${t.name} เลือกตัวนี้แล้ว`,'err');return;}Snd.play('card');send({t:'char',id:c.id});}},el('div',{class:'av mid '+g,text:c.emo}),el('div',{class:'cn',text:c.name}),t?el('div',{class:'tk',text:t.id===ME?'คุณ':t.name}):null);})));
+ return S_('char',el('h2',{class:'gold ct',text:'🎭 เลือกตัวละครของคุณ'}),el('p',{class:'small ct',text:'ตัวละครคือบทบาทของคุณในนิทาน ใช้เป็นแรงบันดาลใจตอนเล่า • คนที่ไม่เลือกจะได้ตัวละครแบบสุ่ม'}),
+  el('div',{class:'panel'},mc?el('div',{class:'row'},el('div',{class:'av big '+mc.grp,text:mc.emo}),el('div',{style:'flex:1;min-width:180px'},el('h3',{text:mc.name}),el('div',{class:'small',text:mc.bio}),el('div',{class:'small',text:'💡 สไตล์การเล่า: '+mc.style}))):el('p',{text:'แตะเลือกตัวละครด้านล่าง'})),
+  grid('hero'),grid('villain'),grid('magic'),
+  el('div',{class:'panel small',text:'สถานะ: '+v.players.map(p=>p.name+(p.charId?' ✓':p.isBot?' (สุ่มให้)':' …')).join(' • ')}),
+  el('div',{class:'row ct'},el('button',{class:'btn ghost',text:'ออก',onclick:confirmLeave}),host?el('button',{class:'btn big',text:'ยืนยัน แล้วไปเลือกธีม ➜',disabled:!me.charId,onclick:()=>send({t:'charDone'})}):el('p',{class:'small',text:'⏳ เลือกแล้วรอโฮสต์ไปต่อ'})));}
+function scrTheme(){const host=ROLE!=='client';return S_('theme',el('h2',{class:'gold ct',text:'📜 เลือกการ์ดธีมเรื่อง'}),el('p',{class:'small ct',text:host?'แตะการ์ดเพื่อเลือกธีมที่ทุกคนต้องใช้เป็นแกนของนิทาน':'⏳ โฮสต์กำลังเลือกธีม…'}),
+ el('div',{class:'cards3'},V.themeOpts.map((id,i)=>themeNode(TH[id],{flip:true,delay:i*.15,onClick:host?()=>{Snd.play('magic');send({t:'theme',id});}:null}))),
+ host?el('div',{class:'row ct'},el('button',{class:'btn alt',text:'🎲 สุ่มให้เลย',onclick:()=>{Snd.play('magic');send({t:'theme',id:'random'});}}),el('button',{class:'btn ghost',text:'🔄 เปลี่ยนชุดธีม',onclick:()=>send({t:'reroll'})})):null,
+ el('div',{class:'row ct'},el('button',{class:'btn ghost',text:'ออก',onclick:confirmLeave})));}
+function scrReveal(){const me=pl(ME);const hand=(me&&me.hand)||[];const t=TH[V.theme];
+ return S_('reveal',el('h2',{class:'gold ct',text:'🔒 การ์ดกับดักลับของคุณ'}),el('p',{class:'small ct',text:'อย่าให้ใครเห็น! จำไว้ให้ดีว่าต้องล่อให้เพื่อนพูดหรือทำอะไร'}),
+  el('div',{class:'cards3'},themeNode(t)),
+  el('div',{class:'cards3'+(UI.rev?'':' hidden')},hand.map((id,i)=>cardNode(TRAP[id],{flip:true,delay:i*.2,onClick:()=>{if(!UI.rev){UI.rev=true;Snd.play('card');render();}else cardModal(id,true);}}))),
+  el('div',{class:'row ct'},el('button',{class:'btn ghost',text:UI.rev?'🙈 ซ่อนการ์ด':'👁️ เปิดดูการ์ด (ระวังคนข้าง ๆ)',onclick:()=>{UI.rev=!UI.rev;render();}})),
+  el('div',{class:'panel small',text:'พร้อมแล้ว: '+V.players.map(p=>p.name+(p.ready?' ✓':p.connected?' …':' (หลุด)')).join(' • ')}),
+  el('div',{class:'row ct'},el('button',{class:'btn ghost',text:'ออก',onclick:confirmLeave}),el('button',{class:'btn big',text:me&&me.ready?'⏳ รอคนอื่น…':'พร้อมเล่า! ✨',disabled:!me||me.ready,onclick:()=>send({t:'ready'})})));}
+
+/* ===== MAIN STORYTELLING SCREEN ===== */
+function gameRender(){const app=$('#app');let g=app.firstChild;
+ if(!g||!g.dataset||g.dataset.k!=='game'){
+  g=el('div',{class:'game','data-k':'game'},el('div',{class:'g-top',id:'gTop'}),el('div',{class:'g-pl',id:'gPl'}),
+   el('div',{class:'g-sw'},el('div',{class:'g-story',id:'gSt'}),el('button',{class:'btn alt sm st-full',text:'📖 อ่านทั้งหมด',onclick:storyModal})),
+   el('div',{class:'g-side'},el('div',{class:'g-hand',id:'gHand'}),
+    el('div',{class:'comp',id:'gComp'},el('div',{id:'gStat'}),
+     el('div',{class:'crow'},el('textarea',{id:'gTx',maxlength:700,oninput:e=>{UI.draft=e.target.value;updWc();},onkeydown:e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();submitTell();}}}),
+      el('div',{class:'ccol'},el('button',{class:'btn alt sm',id:'mic',text:'🎤',title:'พูดแทนพิมพ์ (กดเองเท่านั้น)',onclick:()=>Voice.toggle()}),el('button',{class:'btn sm',id:'gSend',text:'ส่ง ➜',onclick:submitTell}))),
+     el('div',{class:'tools'},el('button',{class:'chip',id:'gGest',onclick:gestModal}),el('span',{class:'small grow',id:'gWc'}),el('button',{class:'btn ghost sm',text:'🙋 จั่วโทษ',onclick:selfDraw})))));
+  app.replaceChildren(g);UI.lastStory='';$('#gTx').value=UI.draft||'';}
+ const cur=V.players[V.turn],my=cur.id===ME,me=pl(ME),t=TH[V.theme],E=V.eff,n=V.players.length,nxi=(((V.turn+V.dir)%n)+n)%n,host=ROLE!=='client';
+ put($('#gTop'),
+  el('button',{class:'thm',onclick:()=>openModal([el('div',{class:'cards3'},themeNode(TH[V.theme])),el('p',{class:'small ct',text:'ทุกท่อนเล่าต้องเกี่ยวกับธีมนี้ และต่อจากเรื่องเดิม'}),el('button',{class:'btn',text:'ปิด',onclick:closeModal})])},artNode(sceneOf(t),'thart'),el('span',{class:'tt'},el('b',{text:t.icon+' '+t.title}),el('small',{text:'📍 '+V.ctx.place+(V.rules==='chaos'?' • 🌪️ ป่วน':'')+` • กอง ${V.deckN}`}))),
+  V.mode==='online'?el('span',{class:'code',text:'🔑 '+V.code,onclick:()=>copy(shareLink(V.code)||V.code)}):null,
+  el('button',{class:'ibtn',title:'กติกา',text:'📜',onclick:()=>openModal(rulesNodes())}),
+  el('button',{class:'ibtn',title:'ตั้งค่า',text:'⚙️',onclick:()=>openModal(settingsNodes())}),
+  el('button',{class:'ibtn',title:'ออก',text:'🚪',onclick:confirmLeave}));
+ put($('#gPl'),el('span',{class:'small',title:'ทิศการเล่า',text:V.dir>0?'🔃':'🔄'}),V.players.map((p,i)=>el('div',{class:'pchip'+(i===V.turn?' cur':'')+(i===nxi&&i!==V.turn?' nx':'')+(p.connected?'':' off')},avatar(p),el('span',{text:p.name+(p.id===ME?' (คุณ)':'')}),el('span',{class:'cnt',text:'🃏'+p.n}))));
+ const st=$('#gSt');const sig=V.story.length+':'+(V.story.length?V.story[V.story.length-1].id:'')+':'+V.story.reduce((a,e)=>a+(e.hits?e.hits.length:0),0)+':'+V.theme+':'+V.turn;
+ if(sig!==UI.lastStory){UI.lastStory=sig;const tells=V.story.filter(e=>e.kind==='tell');const lastT=tells[tells.length-1];
+  put(st,el('div',{class:'st-head'},artNode(sceneOf(t)),el('div',{class:'st-title'},el('small',{text:'กาลครั้งหนึ่ง… ณ '+V.ctx.place}),el('b',{text:t.icon+' '+t.title}))),
+   V.story.map(e=>{if(e.kind==='sys')return el('div',{class:'ent sys'},el('div',{class:'bub',text:e.text}));
+    const p=pl(e.pid);const c=chOf(p);
+    return el('div',{class:'ent'+(e.pid===ME?' mine':'')+(e===lastT?' latest':'')},avatar(p),el('div',{class:'bub'},el('div',{class:'who'},el('b',{text:p?p.name:'?'}),c?el('span',{class:'gtag',text:c.name}):null,e.gesture?el('span',{class:'gtag',text:GEST[e.gesture][0]+' '+GEST[e.gesture][1]}):null,e.shield?el('span',{class:'gtag',text:'🛡️ มีโล่'}):null,el('span',{class:'small',text:`#${e.no} • ${e.n} คำ`})),el('div',{class:'tx'},...markText(e.text,e.hits))));}),
+   !my?el('div',{class:'ent typing'},avatar(cur),el('div',{class:'bub'},`${cur.name} กำลังคิดเรื่องต่อ`,el('span',{class:'dots3'},el('i'),el('i'),el('i')))):el('div',{class:'ent sys'},el('div',{class:'bub',text:'✍️ ถึงตาคุณแล้ว เล่าต่อจากท่อนล่าสุดให้เนียน ๆ'})));
+  st.scrollTop=st.scrollHeight;}
+ const hand=(me&&me.hand)||[];
+ put($('#gHand'),el('div',{class:'hhead'},el('b',{text:`🔒 การ์ดกับดักลับ (${hand.length}) • แตะการ์ดเพื่อดูคำใบ้`}),el('button',{class:'btn ghost sm',text:UI.hidden?'👁️ แสดง':'🙈 ซ่อน',onclick:()=>{UI.hidden=!UI.hidden;render();}})),
+  el('div',{class:'hand'},UI.hidden?hand.map(()=>backNode()):hand.map(id=>cardNode(TRAP[id],{sm:true,onClick:()=>cardModal(id),claim:()=>claimModal(id),can:claimTargets(id).length>0}))));
+ const rl=[];
+ if(E.forbid)rl.push([`🚫 ห้ามพูด “${E.forbid.word}” (อีก ${E.forbid.left} ท่อน)`,true]);
+ if(E.rule)rl.push([`📌 ${nm(E.rule.pid)}: ${ruleText(E.rule)}`,E.rule.pid===ME]);
+ if(E.shield)rl.push([`🛡️ ${nm(E.shield.pid)} มีโล่ในท่อนถัดไป`]);
+ if(E.bonus)rl.push([`🌠 ${nm(E.bonus.pid)} เล่า ≥${E.bonus.val} คำ ได้ทิ้ง 1 ใบ`,E.bonus.pid===ME]);
+ if(E.double)rl.push(['🕸️ กับดักที่สำเร็จครั้งถัดไป จั่ว 2 ใบ']);
+ put($('#gStat'),el('div',{class:'turn'+(my?' me':''),text:my?'✍️ ถึงตาคุณเล่าแล้ว! ต่อเรื่องให้เนียน':`⏳ ตาของ ${cur.name}${cur.isBot?' (กำลังคิด…)':''}`}),
+  rl.map(([x,r])=>el('div',{class:'rule'+(r?' red':''),text:x})),
+  (V.pending||[]).filter(v=>v.tgt===ME||(host&&v.by!==ME&&!(pl(v.tgt)||{}).connected)).map(v=>el('button',{class:'btn pink sm',style:'margin-top:4px',text:`ตัดสินคำขอท่าทางจาก ${nm(v.by)}`,onclick:()=>openModal(verifyNodes(Object.assign({text:(V.story.find(e=>e.id===v.eid)||{}).text},v)))})),
+  host&&V.mode==='online'&&!cur.connected?el('button',{class:'btn ghost sm',style:'margin-top:4px',text:`⏭️ ข้ามตา ${cur.name} (หลุด)`,onclick:()=>send({t:'skipTurn'})}):null);
+ $('#gComp').classList.toggle('my',my);
+ const gb=$('#gGest');gb.textContent=UI.gest?`${GEST[UI.gest][0]} ท่า: ${GEST[UI.gest][1]} ▾`:'🎭 ท่าที่ทำจริง: ไม่มี ▾';gb.classList.toggle('on',!!UI.gest);
+ const tx=$('#gTx');tx.disabled=!my;tx.placeholder=my?((E.rule&&E.rule.pid===ME?'⚠️ '+ruleText(E.rule)+' • ':'')+'เล่าต่อจากเรื่องเดิม อย่างน้อย 10 คำ… (Ctrl+Enter เพื่อส่ง)'):`รอ ${cur.name} เล่า… (กด “จับ!” บนการ์ดได้ตลอด)`;
+ if(!my&&Voice.on)Voice.stop();updWc();Voice.ui();}
+function updWc(){const tx=$('#gTx'),w=$('#gWc'),b=$('#gSend');if(!tx||!w||!V||V.phase!=='play')return;const n=wc(tx.value);const my=V.players[V.turn].id===ME;w.textContent=`${n} คำ (ขั้นต่ำ ${MINW})`;w.className='small grow '+(n>=MINW?'ok':'warn');if(b)b.disabled=!my||n<MINW;}
+function submitTell(){if(!V||V.phase!=='play')return;if(V.players[V.turn].id!==ME){toast('ยังไม่ถึงตาของคุณ','err');return;}const tx=$('#gTx');const text=tx.value.trim();const n=wc(text);if(n<MINW){toast(`ต้องเล่าอย่างน้อย ${MINW} คำ (ตอนนี้ ${n} คำ)`,'err');return;}
+ Voice.stop();UI.lastSent=text;const g=UI.gest;tx.value='';UI.draft='';UI.gest=null;const err=send({t:'submit',text,gesture:g});if(err){const t2=$('#gTx');if(t2)t2.value=text;UI.draft=text;UI.gest=g;UI.lastSent=null;render();}updWc();}
+function selfDraw(){openModal([el('h2',{class:'gold ct',text:'🙋 จั่วโทษเอง'}),el('p',{text:'ใช้เมื่อคุณยอมรับว่าเผลอทำผิดในโลกจริง เช่น เพื่อนเห็นคุณทำท่าตามการ์ดแต่ระบบตรวจไม่ได้ คุณจะจั่วการ์ดกับดักเพิ่ม 1 ใบ'}),el('div',{class:'row ct'},el('button',{class:'btn ghost',text:'ยกเลิก',onclick:closeModal}),el('button',{class:'btn pink',text:'ยอมรับโทษ',onclick:()=>{closeModal();send({t:'selfDraw'});}}))]);}
+
+/* ===== VICTORY & RECAP ===== */
+function stats(){const ps=V.players;const by=f=>ps.slice().sort((a,b)=>f(b)-f(a))[0];const mc=by(p=>p.caught),tr=by(p=>p.hits),lw=by(p=>p.words),fa=by(p=>p.falses);const cn=p=>{const c=chOf(p);return c?c.name:(p?p.name:'');};
+ const awards=[['🪤','นักล่ากับดัก',tr.hits?`${tr.name} (${tr.hits} ครั้ง)`:'ไม่มีใครจับได้'],['😵','ปากพาซวย',mc.caught?`${mc.name} (ติด ${mc.caught} ครั้ง)`:'ไม่มีใครติด'],['📜','นักเล่ามหากาพย์',`${lw.name} (${lw.words} คำ)`],['🙈','มือไวใจเร็ว',fa.falses?`${fa.name} (จับผิด ${fa.falses})`:'ทุกคนแม่นมาก']];
+ const w=pl(V.winner);const nT=V.story.filter(e=>e.kind==='tell').length;
+ const sum=`และแล้วนิทานเรื่อง “${TH[V.theme].title}” ก็จบลงหลังจากเล่ากันไป ${nT} ท่อน ${cn(w)} รีบเก็บข้าวของหนีออกจาก${V.ctx.place}ได้เป็นคนแรก`+(mc.caught?` ส่วน${cn(mc)}ยังติดอยู่ในกับดักคำพูดถึง ${mc.caught} ชั้นจนต้องร้องขอความเห็นใจจากทุกคน`:'')+(tr.hits&&tr!==w?` โดยมี${cn(tr)}ยืนยิ้มกริ่มอยู่ข้างหลังพร้อมกับดักในมือ`:'')+` ทุกคนจึงอยู่อย่างวุ่นวายตลอดไป… จบบริบูรณ์ (มั้งนะ)`;
+ return{awards,sum};}
+function scrWin(){const w=pl(V.winner);const c=chOf(w);const st=stats();
+ return S_('win',el('div',{class:'hero'},artNode(sceneOf(TH[V.theme])),el('div',{class:'ov'},el('div',{class:'vbig',text:'🏆'}),avatar(w,'big'))),
+  el('h2',{class:'gold ct',style:'font-size:30px',text:`${w?w.name:'?'} ชนะ!`+(V.winner===ME?' 🎉':'')}),el('p',{class:'ct',text:c?`${c.emo} ${c.name} ทิ้งการ์ดกับดักหมดมือเป็นคนแรก!`:''}),
+  el('div',{class:'award'},st.awards.map(a=>el('div',null,el('div',{style:'font-size:28px',text:a[0]}),el('b',{text:a[1]}),el('div',{text:a[2]})))),
+  el('div',{class:'callout'},el('b',{text:'สรุปแบบฮา ๆ: '}),st.sum),
+  el('div',{class:'panel'},el('h3',{text:'ผลสุดท้าย'}),el('table',{class:'ft'},el('tr',null,['ผู้เล่น','การ์ดเหลือ','จับได้','ติดกับดัก','จับผิด','คำ'].map(h=>el('th',{text:h}))),V.players.slice().sort((a,b)=>a.n-b.n).map(p=>el('tr',null,el('td',{text:(chOf(p)?chOf(p).emo+' ':'')+p.name}),el('td',{text:p.n}),el('td',{text:p.hits}),el('td',{text:p.caught}),el('td',{text:p.falses}),el('td',{text:p.words}))))),
+  el('div',{class:'row ct'},el('button',{class:'btn alt',text:'📖 อ่านนิทานฉบับเต็ม',onclick:()=>{UI.sub='recap';render();}}),ROLE!=='client'?el('button',{class:'btn',text:'🔁 เล่นอีกรอบ',onclick:()=>send({t:'again'})}):el('p',{class:'small',text:'รอโฮสต์เริ่มรอบใหม่'}),el('button',{class:'btn ghost',text:'🏠 เมนูหลัก',onclick:leaveGame})));}
+function scrRecap(){const st=stats();const t=TH[V.theme];
+ const plain=`กาลครั้งหนึ่ง… ${t.title}\n\n`+V.story.filter(e=>e.kind==='tell').map(e=>`${nm(e.pid)}: ${e.text}`).join('\n')+'\n\n'+st.sum;
+ return S_('recap',el('h2',{class:'gold ct',text:'📖 นิทานฉบับสมบูรณ์'}),el('div',{class:'st-head'},artNode(sceneOf(t)),el('div',{class:'st-title'},el('small',{text:'กาลครั้งหนึ่ง…'}),el('b',{text:t.icon+' '+t.title}))),el('div',{class:'book'},storyLines()),el('div',{class:'callout'},el('b',{text:'สรุปแบบฮา ๆ: '}),st.sum),
+  el('div',{class:'row ct'},el('button',{class:'btn ghost',text:'← ผลการแข่ง',onclick:()=>{UI.sub=null;render();}}),el('button',{class:'btn alt',text:'📋 คัดลอกนิทาน',onclick:()=>copy(plain)})));}
+
+/* ===== ENCYCLOPEDIA ===== */
+function scrEncy(){const tab=UI.encTab;let body;
+ if(tab==='theme')body=el('div',{class:'egrid'},THEMES.map(t=>themeNode(t)));
+ else if(tab==='trap')body=el('div',null,['W','P','G','A'].map(ty=>el('div',null,el('h3',{text:`${TYN[ty]} (${TRAPS.filter(c=>c.ty===ty).length} ใบ)`}),el('p',{class:'small',text:TYRULE[ty]}),el('div',{class:'egrid',style:'margin:8px 0 16px'},TRAPS.filter(c=>c.ty===ty).map(c=>cardNode(c,{sm:true,onClick:()=>cardModal(c.id,true)}))))));
+ else if(tab==='sp')body=el('div',{class:'egrid'},SPECIALS.map(sp=>spNode(sp)));
+ else body=el('div',null,['hero','villain','magic'].map(g=>el('div',null,el('h3',{text:GRPN[g]}),el('div',{class:'cgrid',style:'margin-bottom:14px'},CHARS.filter(c=>c.grp===g).map(c=>el('div',{class:'ccard',onclick:()=>openModal([el('div',{class:'av big '+g,style:'margin:0 auto',text:c.emo}),el('h2',{class:'gold ct',text:c.name}),el('p',{text:c.bio}),el('p',{class:'small',text:'💡 สไตล์การเล่า: '+c.style}),el('button',{class:'btn',text:'ปิด',onclick:closeModal})])},el('div',{class:'av mid '+g,text:c.emo}),el('div',{class:'cn',text:c.name})))))));
+ const tabs=[['theme',`📜 ธีม (${THEMES.length})`],['trap',`🪤 กับดัก (${TRAPS.length})`],['sp',`🌪️ พิเศษ (${SPECIALS.length})`],['char',`🎭 ตัวละคร (${CHARS.length})`]];
+ return S_('ency',el('h2',{class:'gold ct',text:'📚 สารานุกรมการ์ด'}),seg(tabs,tab,v=>{UI.encTab=v;render();}),body,el('div',{class:'row ct'},back('menu')));}
+
+/* ===== INTERACTIVE TUTORIAL ===== */
+const TUT=[
+['👑','ยินดีต้อนรับสู่ดินแดนนิทานป่วน','ทุกคนช่วยกันเล่านิทานเรื่องเดียวกัน แต่ละคนแอบถือการ์ดกับดักลับ 3 ใบ เป้าหมายคือหลอกให้เพื่อนพูดหรือทำตามการ์ดของเรา แล้วทิ้งการ์ดให้หมดก่อนใคร',()=>artNode('castle','cart')],
+['📜','การ์ดธีมเรื่อง','เปิดการ์ดธีม 1 ใบตรงกลาง ทุกท่อนที่เล่าต้องเกี่ยวกับธีมนี้ และต้องต่อจากสิ่งที่คนก่อนหน้าเล่า ห้ามเปิดเรื่องใหม่ลอย ๆ',()=>themeNode(THEMES[0])],
+['🪤','การ์ดกับดักลับ 4 แบบ','คำ • วลีเป๊ะ • ท่าทาง • การกระทำ ในเกมแตะการ์ดเพื่ออ่านเงื่อนไขและประโยคล่อแนะนำได้',()=>['W','P','G','A'].map(ty=>cardNode(TRAPS.find(c=>c.ty===ty),{sm:true}))],
+['✍️','ตาของคุณ','พิมพ์ หรือกดปุ่มไมค์เพื่อพูด (ไมค์เปิดเฉพาะตอนคุณกดเท่านั้น) อย่างน้อย 10 คำ ถ้าทำท่าทางจริงขณะเล่า ให้กดปุ่ม “🎭 ท่าที่ทำจริง” เพราะเกมไม่ใช้กล้อง แล้วกดส่ง ลำดับการเล่าวนตามเข็มนาฬิกา'],
+['✋','การจับกับดัก','เมื่อเพื่อนพูดหรือทำตรงการ์ด กด “จับ!” บนการ์ด แล้วเลือกท่อนเล่า (2 ท่อนล่าสุด) ระบบตรวจแบบตรงตัว ✔ สำเร็จ: คุณทิ้งการ์ด เพื่อนจั่ว 1 ใบ ✘ ผิด: คุณจั่ว 1 ใบ'],
+['🌪️','โหมดป่วน','ทุก 3 ท่อนเล่าจะเปิดการ์ดพิเศษ เช่น เปลี่ยนธีม กลับทิศ คำต้องห้าม เปลี่ยนเสียง โล่ โบนัส',()=>spNode(SPECIALS[7])],
+['🏆','ชัยชนะ','คนแรกที่การ์ดหมดมือชนะทันที ถ้าหลายคนจับพร้อมกัน โฮสต์ตัดสินตามลำดับคำประกาศที่มาถึงก่อน หน้าถัดไปคือแบบฝึกจับกับดัก!']];
+const QUIZ=[['W','มังกร','มูชูประกาศว่าตัวเองคือมังกรที่ยิ่งใหญ่ที่สุดในจักรวาล',null,true,'มีคำว่า “มังกร” เป็นคำเต็มชัดเจน จับได้!'],
+['P','ไม่เป็นไร','แอนนายิ้มแล้วบอกว่าไม่เป็นอะไรหรอก ทุกอย่างยังโอเคดี',null,false,'“ไม่เป็นอะไร” ไม่ใช่วลี “ไม่เป็นไร” แบบเป๊ะ จึงไม่นับ'],
+['G','shrug','ไม่มีใครรู้ว่าสติทช์หายไปไหน ทุกคนได้แต่มองหน้ากันไปมา','shrug',true,'ผู้เล่าเลือกว่าทำท่า “ยักไหล่” จริงขณะเล่า จับได้!'],
+['A','food','เทียน่ายกซุปร้อน ๆ หม้อใหญ่มาวางกลางโต๊ะจัดเลี้ยง',null,true,'“ซุป” อยู่ในรายการชื่ออาหาร จับได้!'],
+['W','ดาว','ทุกคนหยุดพักใต้ต้นไม้ใหญ่ริมลำธารอย่างเงียบสงบ',null,false,'ไม่มีคำว่า “ดาว” เลย ถ้าจับจะโดนจั่วโทษ']];
+function scrTut(){const i=UI.tut;const dots=el('div',{class:'dots'},[...TUT,0].map((_,k)=>el('i',{class:k===Math.min(i,TUT.length)?'on':''})));
+ if(i<TUT.length){const [ic,ti,tx,demo]=TUT[i];return S_('tut',el('h2',{class:'gold ct',text:'🎓 วิธีเล่น'}),dots,el('div',{class:'panel ct'},el('div',{style:'font-size:56px',text:ic}),el('h3',{text:ti}),el('p',{text:tx}),demo?el('div',{class:'cards3',style:'margin-top:10px'},demo()):null),
+  el('div',{class:'row ct'},el('button',{class:'btn ghost',text:i?'← ก่อนหน้า':'← เมนู',onclick:()=>{if(i){UI.tut--;render();}else go('menu');}}),el('button',{class:'btn',text:'ถัดไป →',onclick:()=>{UI.tut++;render();}})));}
+ const q=QUIZ[UI.tq];
+ if(!q)return S_('tut',dots,el('div',{class:'panel ct'},el('div',{style:'font-size:56px',text:'🎉'}),el('h3',{text:'ฝึกครบแล้ว! พร้อมป่วนเพื่อนได้เลย'})),el('div',{class:'row ct'},el('button',{class:'btn ghost',text:'🏠 เมนู',onclick:()=>go('menu')}),el('button',{class:'btn big',text:'✨ เริ่มเล่นจริง',onclick:()=>go('modes')})));
+ const c=findTrap(q[0],q[1]);const res=UI.tRes;
+ return S_('tut',el('h2',{class:'gold ct',text:`🎯 แบบฝึกจับกับดัก ${UI.tq+1}/${QUIZ.length}`}),dots,el('div',{class:'cards3'},cardNode(c)),el('div',{class:'callout'},el('b',{text:TYN[c.ty]+': '}),TYRULE[c.ty]),
+  el('div',{class:'quote'},q[2],q[3]?el('div',{class:'small',text:`[ท่าที่ทำจริง: ${GEST[q[3]][0]} ${GEST[q[3]][1]}]`}):null),
+  res==null?el('div',{class:'row ct'},el('p',{style:'width:100%',class:'ct',text:'ท่อนนี้ติดกับดักไหม?'}),el('button',{class:'btn ghost',text:'❌ ไม่ติด ไม่จับ',onclick:()=>{UI.tRes=(q[4]===false);Snd.play(UI.tRes?'trap':'penalty');render();}}),el('button',{class:'btn pink',text:'🪤 ติด! จับเลย',onclick:()=>{UI.tRes=(q[4]===true);Snd.play(UI.tRes?'trap':'penalty');render();}}))
+  :el('div',{class:'panel ct'},el('div',{class:'stamp '+(res?'ok':'no'),text:res?'✔ ถูกต้อง!':'✘ ยังไม่ถูก'}),el('p',{text:q[5]}),el('button',{class:'btn',text:'ข้อต่อไป →',onclick:()=>{UI.tq++;UI.tRes=null;render();}})),
+  el('div',{class:'row ct'},el('button',{class:'btn ghost',text:'← กลับไปอ่านกติกา',onclick:()=>{UI.tut=TUT.length-1;UI.tq=0;UI.tRes=null;render();}})));}
+
+/* ===== BOOT ===== */
+window.addEventListener('error',e=>{console.error(e.error||e.message);toast('เกิดข้อผิดพลาด: '+(e.message||'ไม่ทราบสาเหตุ'),'err');});
+window.addEventListener('unhandledrejection',e=>{console.error(e.reason);});
+document.addEventListener('pointerdown',()=>Snd.init());
+window.addEventListener('beforeunload',e=>{if(ROLE==='host'&&V&&V.phase!=='over'){e.preventDefault();e.returnValue='';}});
+(function(){UI.cfg={name:Store.get('dsc_name')||'',bots:3,diff:'normal',rules:'standard'};const q=new URLSearchParams(location.search).get('room');if(q){UI.joinCode=q.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);UI.scr='online';}render();})();
+</script>
+</body>
+</html>
